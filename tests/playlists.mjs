@@ -99,16 +99,38 @@ export async function playlistBrowserChecks() {
   preview.setMAHandler(message=>message.type==='config/entity_registry/list'?Promise.resolve(registry):new Promise(resolve=>{finishClosed=resolve}));
   find('.toggle').click();await until(()=>!!finishClosed);find('.toggle').click();await settle();preview.setMAHandler(normal);await open();finishClosed({response:{items:[item('Closed request')]}});await new Promise(r=>setTimeout(r,10));await settle();assert(!all('.name').some(n=>n.textContent==='Closed request'),'closed request ignored');
   const states=structuredClone(preview.states);states[find('#playlist-player').value].state='unavailable';preview.setStates(states);await settle();assert(all('.playlist').every(b=>b.disabled),'unavailable target blocks playback');
-  // Editor emits both new options; native selector contract is integration-filtered.
+  // The same dashboard control can now browse albums without changing playlist defaults.
+  preview.setStates(structuredClone(original.states));
+  card.setConfig({entities,theme:'classic',library_type:'albums',playlist_entity:entities[1]});await settle();
+  const albums=Array.from({length:26},(_,i)=>({media_type:'album',name:i ? 'Album '+i : 'Blue Note',uri:'library://album/'+i,...(i ? {} : {image:'/dev/cover.svg'})}));
+  preview.setMAHandler(async message=>message.type==='config/entity_registry/list' ? registry : {response:{items:albums.filter(x=>x.name.toLowerCase().includes(message.service_data.search ?? '')).slice(message.service_data.offset,message.service_data.offset+25)}});
+  assert(find('.toggle').getAttribute('aria-label')==='Albums','album mode labels the picker');
+  await open();assert(find('input').placeholder==='Search albums','album mode localizes search');
+  assert(find('.hint').textContent.includes('Select an album'),'album mode warns before replacing the queue');
+  assert(all('.playlist')[0].querySelector('img')?.getAttribute('src')?.endsWith('/dev/cover.svg'),'album shows resolved artwork');
+  assert(!!all('.playlist')[1].querySelector('.art svg'),'album without artwork shows fallback');
+  assert(find('#playlist-player').value===entities[1],'album keeps explicit destination');
+  find('.more').click();await until(()=>all('.playlist').length===26);
+  assert(preview.wsCalls.at(-1).service_data.media_type==='album' && preview.wsCalls.at(-1).service_data.offset===25,'album pagination is server-side');
+  find('input').value='blue';find('input').dispatchEvent(new Event('input',{bubbles:true}));find('form').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));await until(()=>all('.playlist').length===1 && !all('.playlist')[0].disabled);
+  assert(preview.wsCalls.at(-1).service_data.config_entry_id==='server-2' && preview.wsCalls.at(-1).service_data.search==='blue' && preview.wsCalls.at(-1).service_data.media_type==='album','album search follows the chosen integration');
+  const albumPlays=()=>preview.calls.filter(x=>x.domain==='music_assistant' && x.data.media_type==='album');
+  assert(!albumPlays().length,'album browsing does not play media');
+  all('.playlist')[0].click();await until(()=>albumPlays().length===1);
+  assert(JSON.stringify(albumPlays()[0].data)===JSON.stringify({entity_id:entities[1],media_id:albums[0].uri,media_type:'album',enqueue:'replace'}),'exact album and target sent with replace semantics');
+  // Editor emits library options; native selector contract is integration-filtered.
   const editor=document.createElement('vinylmatrix-card-editor');editor.hass=card.hass;editor.setConfig({type:'custom:vinylmatrix-card',entities});document.body.append(editor);await editor.updateComplete;
   assert(JSON.stringify([...editor.shadowRoot.querySelectorAll('#theme option')].map(o=>[o.value,o.textContent]))===JSON.stringify([['minimal','Vinyl'],['minimal_small','Minimal'],['classic','SL1200'],['cassette','Tape Deck']]),'new display names preserve saved theme identifiers');
   let config;editor.addEventListener('config-changed',e=>config=e.detail.config);
   const setting=editor.shadowRoot.querySelector('#show-playlists');setting.value='false';setting.dispatchEvent(new Event('change',{bubbles:true}));await editor.updateComplete;assert(config.show_playlists===false,'editor hides button');
   setting.value='true';setting.dispatchEvent(new Event('change',{bubbles:true}));await editor.updateComplete;
+  const library=editor.shadowRoot.querySelector('#library-type');assert(library.value==='playlists','library setting defaults to playlists');
+  library.value='albums';library.dispatchEvent(new Event('change',{bubbles:true}));await editor.updateComplete;
+  assert(config.library_type==='albums','editor saves album mode');
   if(!customElements.get('ha-selector'))customElements.define('ha-selector',class extends HTMLElement{});await editor.updateComplete;await new Promise(r=>setTimeout(r,0));await editor.updateComplete;
   const picker=[...editor.shadowRoot.querySelectorAll('ha-selector')].find(x=>x.selector?.entity?.filter?.integration==='music_assistant');assert(!!picker,'native selector restricts Music Assistant players');
   picker.dispatchEvent(new CustomEvent('value-changed',{detail:{value:entities[1]},bubbles:true}));assert(config.playlist_entity===entities[1],'editor preferred player');editor.remove();
-  return 'Playlists: 32 theme/color/width layouts, lazy discovery, search/pagination, pinned target, exact playback, errors/retry, stale replies, double taps, unavailable players and editor passed';
+  return 'Library: album artwork/search/pagination/playback, 32 playlist theme/color/width layouts, lazy discovery, search/pagination, pinned target, exact playback, errors/retry, stale replies, double taps, unavailable players and editor passed';
 }
 export async function checkPlaylists(page) {
   await page.goto(process.env.PREVIEW_URL ?? 'http://127.0.0.1:5177');await page.waitForFunction(()=>!!window.preview);

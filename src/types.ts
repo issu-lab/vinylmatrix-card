@@ -15,6 +15,7 @@ export interface HomeAssistant {
   callService(domain: string, service: string, data: Record<string, unknown>): Promise<unknown>;
 }
 export type Theme = "minimal" | "minimal_small" | "classic" | "cassette";
+export type LibraryType = "playlists" | "albums";
 export interface Config {
   type: string;
   entities?: string[];
@@ -22,11 +23,13 @@ export interface Config {
   name?: string;
   show_playlists?: boolean;
   playlist_entity?: string;
+  library_type?: LibraryType;
   theme?: Theme;
   color_mode?: "auto" | "light" | "dark";
   language?: "auto" | "en" | "it";
 }
 export interface NormalizedConfig extends Config {
+  library_type: LibraryType;
   entities: string[];
   theme: Theme;
   color_mode: "auto" | "light" | "dark";

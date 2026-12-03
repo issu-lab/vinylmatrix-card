@@ -1,4 +1,4 @@
-![VinylMatrix Card](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.1.2/assets/vinylmatrix-banner.png)
+![VinylMatrix Card](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/main/assets/vinylmatrix-banner.png)
 
 <div align="center">
 
@@ -47,7 +47,7 @@ It works with existing Home Assistant media players, keeping the same experience
 - 💿 Rotating record and a tonearm that follows track progress, returning to rest when playback stops or pauses.
 - 🎛️ Play/pause, previous/next, volume and seeking when supported by the player.
 - 📼 Transparent Tape Deck style with rotating reels, lifting playback heads and compact artwork/progress.
-- 📚 Music Assistant playlist picker with search, artwork and explicit playback destination.
+- 📚 Music Assistant library picker with playlists or albums, search, artwork and an explicit playback destination.
 - 🎨 Four selectable styles with automatic, light and dark colors.
 - 🖱️ Visual configuration editor and YAML support.
 - 🌍 English and Italian, with automatic language selection.
@@ -167,8 +167,9 @@ language: auto
 | `entity` | — | Single-player shorthand. `entities` takes precedence if both are present. |
 | `name` | Player's friendly name | Optional player label; the track title stays separate. |
 | `theme` | `minimal` | `minimal`, `minimal_small`, `classic` or `cassette`. |
-| `show_playlists` | `true` | Show the playlist button when the Music Assistant integration is available. |
-| `playlist_entity` | Automatic | Optional preferred Music Assistant player for playlist playback. |
+| `show_playlists` | `true` | Show the library button when the Music Assistant integration is available. |
+| `playlist_entity` | Automatic | Optional preferred Music Assistant player for library playback. |
+| `library_type` | `playlists` | Choose `playlists` or `albums` for the Music Assistant picker. |
 | `color_mode` | `auto` | Follow Home Assistant, or force `light` / `dark`. |
 | `language` | `auto` | Follow Home Assistant, or choose `en` / `it`. Other languages fall back to English. |
 
@@ -180,13 +181,13 @@ SL1200’s 33/45 buttons change the record animation speed only: 33 uses 12 seco
 
 Configurations saved with the retired `vinyl` or `ambient` style open Vinyl automatically.
 
-### Music Assistant playlists
+### Music Assistant library
 
 **Playlist controls in 1.1.1:** Vinyl places the icon-only Playlist button in the free lower-left control slot, restoring the full progress bar. SL1200 uses a text-only Playlist key inside the deck, at the lower-right corner beneath a shortened, aligned volume slider, with the same dark rectangular finish as the 33/45 keys. Tape Deck places five matching keys in the order Playlist, Previous, Play/Pause, Next, Volume, with Play/Pause centered. The compact Minimal uses the same five-control order, with an icon-only Playlist button beside Previous, centered Play/Pause and a full progress bar. Without Music Assistant or with playlists disabled, the original controls remain. A closed playlist panel uses no extra row.
 
-With the official Music Assistant integration installed, a **Playlists** button appears in every theme. Open it to search your library, browse playlist artwork and load more results. The card uses your existing Home Assistant connection; no server URL, token, helper, script or additional custom card is needed.
+With the official Music Assistant integration installed, a **Playlists** button appears by default in every theme. Choose **Albums** in the visual editor under **Music Assistant library content**, or set `library_type: albums` in YAML, to browse albums instead. Both modes show artwork and support search and pagination. The card uses your existing Home Assistant connection; no server URL, token, helper, script or additional custom card is needed.
 
-Only players belonging to the Music Assistant integration can receive playlists. The initial destination is the active Music Assistant player, otherwise the first available Music Assistant player in the configured list. The destination is shown in the panel and remains fixed while it is open, even if the card switches to another playing entity. You can choose another configured Music Assistant player in the panel. Multiple Music Assistant servers are supported: the library follows the selected player's integration instance.
+Only players belonging to the Music Assistant integration can play items from the picker. The initial destination is the active Music Assistant player, otherwise the first available Music Assistant player in the configured list. The destination is shown in the panel and remains fixed while it is open, even if the card switches to another playing entity. You can choose another configured Music Assistant player in the panel. Multiple Music Assistant servers are supported: the library follows the selected player's integration instance.
 
 Choose a preferred player in the visual editor or set `playlist_entity`. It can be outside `entities`; add it to `entities` as well if you want the card's artwork and transport controls to follow it after starting playback. An invalid preferred player never silently redirects playback to a different speaker. Home Assistant's native selector filters this field to Music Assistant media players; the standalone fallback lists media players and ownership is checked when opening the panel.
 
@@ -196,12 +197,13 @@ entities:
   - media_player.music_assistant_living_room
 theme: minimal_small
 show_playlists: true
+library_type: albums
 playlist_entity: media_player.music_assistant_living_room
 ```
 
-Selecting a playlist requests immediate playback and **replaces the chosen player's queue**. The panel states this before selection. To hide the feature, set `show_playlists: false` or disable it in the editor. Without Music Assistant, the button stays hidden and ordinary media-player controls continue to work.
+Selecting a playlist or an album requests immediate playback and **replaces the chosen player's queue**. The panel states this before selection. To hide the feature, set `show_playlists: false` or disable it in the editor. Without Music Assistant, the button stays hidden and ordinary media-player controls continue to work.
 
-The integration must provide [`music_assistant.get_library`](https://www.home-assistant.io/actions/music_assistant.get_library/) and [`music_assistant.play_media`](https://www.home-assistant.io/actions/music_assistant.play_media/), and your Home Assistant user must be allowed to read the entity registry and call these actions. This lists playlists saved in the selected Music Assistant library, not a global provider search. Loading, empty libraries, unavailable players and service errors are shown in the panel; requests time out without automatic playback retries.
+The integration must provide [`music_assistant.get_library`](https://www.home-assistant.io/actions/music_assistant.get_library/) and [`music_assistant.play_media`](https://www.home-assistant.io/actions/music_assistant.play_media/), and your Home Assistant user must be allowed to read the entity registry and call these actions. This lists playlists or albums from the selected Music Assistant library, not a global provider search. Loading, empty libraries, unavailable players and service errors are shown in the panel; requests time out without automatic playback retries.
 
 For a single player without additional options:
 
@@ -220,7 +222,7 @@ entity: media_player.living_room
 - Live streams without a finite duration cannot seek. Missing duration or position is displayed as `—:—`.
 - Unavailable cover images use a built-in placeholder. Artwork URLs are supplied by the media player integration.
 - Commands sent to a grouped player may affect its group, according to the integration's behavior.
-- General music/provider search, playlist editing, queue management, an equalizer and audio analysis are not implemented. The playlist picker only browses playlists in the selected Music Assistant library.
+- General music/provider search, playlist editing, queue management, an equalizer and audio analysis are not implemented. The picker only browses the selected Music Assistant library.
 - Playlist playback is covered by simulated browser checks; end-to-end playback in a live Home Assistant dashboard remains pending. Live read-only checks confirmed the installed integration returns playlist names, URIs and artwork.
 
 ---

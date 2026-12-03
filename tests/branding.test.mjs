@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url));
 const readme=read('README.md').toString();
 test('README uses banner first, status and shared public structure without duplicate H1',()=>{
-  assert.ok(readme.startsWith('![VinylMatrix Card](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.1.2/assets/vinylmatrix-banner.png)'));
+  assert.ok(readme.startsWith('![VinylMatrix Card](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/main/assets/vinylmatrix-banner.png)'));
   assert.equal(/^# /m.test(readme),false);
   const titles=['Project Status','Why It Exists','Features','How It Works','Interface','Installation','Configuration','Known Limitations','Documentation','License'];
   const positions=titles.map(title=>readme.indexOf('## '+title));
@@ -18,12 +18,15 @@ test('footer has exact HACS-safe raw URL, destination and width',()=>{
   assert.equal(/<img\b[^>]*\bsrc=["'](?:\.\/)?assets\//i.test(readme),false);
   assert.ok(readme.trimEnd().endsWith('</div>'));
 });
-test('footer bytes match canonical ThermoPilot badge',()=>{
-  assert.equal(createHash('sha256').update(read('assets/issu-open-homelab-badge.png')).digest('hex'),'fd361e51b10d05b4f26eea83ee1ebd2f6b1805ec804c08dab380589c64d139b2');
+test('footer bytes match the approved shared magenta badge',()=>{
+  assert.equal(createHash('sha256').update(read('assets/issu-open-homelab-badge.png')).digest('hex'),'c895611357eedf31445e6bd6050982914d9a0b1302e64ed459682d4ef91c892d');
 });
 test('banner and social preview use canonical dimensions and geometry',()=>{
   for(const [file,w,h] of [['vinylmatrix-banner',5120,1280],['vinylmatrix-social-preview',1280,640]]) {
     const png=read('assets/'+file+'.png');assert.equal(png.readUInt32BE(16),w);assert.equal(png.readUInt32BE(20),h);
+    const source=read('source/'+file+'.svg').toString();
+    assert.match(source,/stroke="#F800FF"/);
+    assert.match(source,/<tspan[^>]*fill="#F800FF">MATRIX<\/tspan>/);
   }
   const svg=read('source/vinylmatrix-banner.svg').toString();
   assert.match(svg,/x="1650" y="685" font-family="Exo2" font-size="250" font-weight="700"/);

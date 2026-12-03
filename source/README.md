@@ -8,9 +8,9 @@ The repository banner follows the shared iSSU Open Homelab geometry:
 - Exo 2 Bold (700), 250 px title at x=1650, baseline y=685.
 - Inter Semibold (600), 88 px subtitle at x=1650, baseline y=835.
 - Three functional icons centered at x=4200/4480/4760, y=590, radius=70.
-- Two lower-right purple quarter-circle arcs with the shared dimensions.
+- The project mark, MATRIX lettering and lower-right quarter-circle arcs use the approved shared magenta `#F800FF`.
 
-`issu-wordmark.png` is cropped without scaling from the approved ESPHome Update banner source. The shared footer in `assets/issu-open-homelab-badge.png` is copied unchanged from the approved ThermoPilot asset. Neither is redrawn.
+`issu-wordmark.png` is cropped without scaling from the approved ESPHome Update banner source. The shared footer in `assets/issu-open-homelab-badge.png` uses the approved magenta version of the shared badge. Neither is redrawn by this project’s asset builder.
 
 `vinylmatrix-banner.svg` and `vinylmatrix-social-preview.svg` keep editable text and embedded brand imagery. Generated PNGs live in `assets/`. The social preview is 1280 × 640 and must be configured in GitHub repository settings after publication; adding the file alone does not activate it.
 
