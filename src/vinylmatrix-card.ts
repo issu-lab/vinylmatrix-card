@@ -133,8 +133,8 @@ export class VinylMatrixCard extends LitElement {
   }
   private playlistButton() {
     const t=labels(this.config,this.hass);
-    const albums=this.config?.library_type === "albums", title=albums ? t.albums : t.playlists;
-    return html`<button class=${`playlist-toggle ${this.config?.theme === "classic" ? "speed-key" : ""}`} aria-label=${title} title=${title} aria-expanded=${this.playlistOpen} @click=${()=>this.renderRoot.querySelector<VinylMatrixPlaylists>('vinylmatrix-playlists')?.toggle()}>${this.config?.theme === "classic" ? nothing : icon(albums ? "albums" : "playlists")}<span>${title}</span></button>`;
+    const title=t.library;
+    return html`<button class=${`playlist-toggle ${this.config?.theme === "classic" ? "speed-key" : ""}`} aria-label=${title} title=${title} aria-expanded=${this.playlistOpen} @click=${()=>this.renderRoot.querySelector<VinylMatrixPlaylists>('vinylmatrix-playlists')?.toggle()}>${this.config?.theme === "classic" ? nothing : icon("playlists")}<span>${title}</span></button>`;
   }
   private slider(kind: Slider, vertical=false) {
     const t=labels(this.config,this.hass), p=this.player;

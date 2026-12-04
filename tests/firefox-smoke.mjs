@@ -2,6 +2,7 @@
 // Launch a disposable profile with: firefox --headless --no-remote --profile /tmp/vinylmatrix-firefox-profile --remote-debugging-port 9222
 import {prepareThemeFrame,themeImageNames} from './screenshots.mjs';
 import {writeFile} from 'node:fs/promises';
+import {libraryTabsChecks} from './library-tabs.mjs';
 import {playlistBrowserChecks} from './playlists.mjs';
 import {minimalSmallChecks} from './minimal-small.mjs';
 const ws=new WebSocket(process.env.FIREFOX_BIDI_URL ?? 'ws://127.0.0.1:9222/session');
@@ -24,6 +25,22 @@ try {
   if(process.env.TEST_SUITE !== 'playlists') console.log(await evaluate(`(${minimalSmallChecks.toString()})()`));
   await navigate();
   console.log(await evaluate(`(${playlistBrowserChecks.toString()})()`));
+  await navigate();
+  console.log(await evaluate(`(${libraryTabsChecks.toString()})()`));
+  if(process.env.CAPTURE_LIBRARY==='1') {
+    for(const color of ['light','dark']) {
+      await navigate();
+      await command('browsingContext.setViewport',{context,viewport:{width:520,height:1200},devicePixelRatio:1});
+      await evaluate(`(async()=>{document.querySelector('header').hidden=true;document.querySelector('#events').hidden=true;document.body.style.cssText='padding:20px;margin:0;background:${color==='dark'?'#111820':'#f2f2ed'}';document.querySelector('#grid').style.cssText='display:block;width:480px;max-width:none;margin:0';window.preview.cards.forEach((c,i)=>{c.parentElement.hidden=i!==0;c.parentElement.querySelector('h2').hidden=true;});const c=window.preview.cards[0];c.setConfig({entities:window.preview.entities,theme:'minimal_small',color_mode:'${color}',language:'it'});window.preview.setPlaylistsEnabled(true);await c.updateComplete;await c.shadowRoot.querySelector('vinylmatrix-playlists').updateComplete;c.shadowRoot.querySelector('.playlist-toggle').click();return true})()`);
+      await evaluate(`new Promise((resolve,reject)=>{let n=0;const timer=setInterval(()=>{const root=window.preview.cards[0].shadowRoot.querySelector('vinylmatrix-playlists').shadowRoot;if(root.querySelector('.playlist')){clearInterval(timer);root.querySelector('#tab-albums').click();resolve(true)}else if(++n>100){clearInterval(timer);reject(Error('Missing library'))}},20)})`);
+      await evaluate(`new Promise((resolve,reject)=>{let n=0;const timer=setInterval(()=>{const root=window.preview.cards[0].shadowRoot.querySelector('vinylmatrix-playlists').shadowRoot;if(root.querySelector('[aria-selected=true]')?.textContent==='Album' && root.querySelectorAll('.playlist').length===2){clearInterval(timer);resolve(true)}else if(++n>100){clearInterval(timer);reject(Error('Missing albums'))}},20)})`);
+      const height=await evaluate('Math.ceil(window.preview.cards[0].getBoundingClientRect().height)+40');
+      await command('browsingContext.setViewport',{context,viewport:{width:520,height},devicePixelRatio:1});
+      const shot=await command('browsingContext.captureScreenshot',{context,origin:'viewport'});
+      await writeFile(`/tmp/vinylmatrix-library-tabs-${color}.png`,Buffer.from(shot.data,'base64'));
+      console.log(`Captured library tabs ${color}`);
+    }
+  }
   if(process.env.CAPTURE_PLAYLISTS==='1') {
     for(const [theme,color] of [['minimal','dark'],['minimal_small','dark'],['classic','light'],['classic','dark'],['cassette','light'],['cassette','dark']]) {
       await navigate();

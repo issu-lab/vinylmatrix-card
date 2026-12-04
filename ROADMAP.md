@@ -1,5 +1,11 @@
 # VinylMatrix Card roadmap
 
+## Local library-tabs beta
+
+- Verify the four tabs, global provider search and artist/album browsing in Gianluca’s Home Assistant, including actual playback, non-admin users and grouped destinations.
+- Run Chromium/WebKit and remote CI on this update before publishing a new beta; publication requires a separate request.
+- Align package/module prerelease version and release notes when publishing; do not modify stable main or Latest.
+
 ## Follow-up validation — 1.1.1
 
 - Confirm the four updated playlist layouts in a live dashboard after updating. Compact Minimal now follows Vinyl with Playlist beside Previous and centered playback; all eight README previews have been refreshed. Local Firefox checks cover 32 theme/color/width combinations; Chromium/WebKit and HACS checks passed in release workflow 40225144287.

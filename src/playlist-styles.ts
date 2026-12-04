@@ -25,5 +25,17 @@ export const playlistStyles=css`
   .art img { width:100%; height:100%; object-fit:cover; }
   .name { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; }
   .play { width:14px; height:14px; }
+  .tabs { display:flex; gap:4px; overflow-x:auto; margin:12px 0 0; scrollbar-width:thin; }
+  .tabs button { flex:none; border-color:transparent; border-radius:5px; font-size:12px; padding:8px 10px; white-space:nowrap; }
+  .tabs button[aria-selected="true"] { border-color:var(--line); background:color-mix(in srgb,var(--ink),transparent 90%); font-weight:600; }
+  .scope { display:flex; align-items:center; gap:8px; margin-top:8px; }
+  .scope label { flex:none; margin:0; }
+  .scope select { flex:1; font-size:12px; }
+  .detail { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:10px 0; }
+  .detail h4 { flex:1; min-width:80px; margin:0; font-size:13px; overflow-wrap:anywhere; }
+  .detail button { font-size:12px; }
+  .text { flex:1; min-width:0; }
+  .name,.subtitle { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .subtitle { font-size:11px; color:var(--muted); margin-top:3px; }
   .more,.retry { margin-top:10px; font-size:12px; }
 `;

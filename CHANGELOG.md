@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — library tabs
+
+- Pass local logic, documentation, distribution and TypeScript/build checks plus Firefox library regressions, new navigation tests and narrow light/dark layouts. Chromium/WebKit and live Home Assistant follow-ups remain in the roadmap.
+
+- Replace the fixed Playlist/Album mode with four in-panel tabs: Playlists, Albums, Artists and Tracks. Keep shared query text across tabs and remember the last tab for the mounted card instance.
+- Add My library / All services search, preserving real library pagination and reporting the 25-result global-search limit without inventing pagination.
+- Browse artist albums and album tracks without playback; provide an explicit Play album action. Keep playback on the selected destination and discard stale responses when changing tabs, searches, paths or targets.
+- Preserve the existing button placement in all four themes; label it Library and provide keyboard-accessible, horizontally scrolling tabs in English and Italian.
+
 ## 1.1.3 — 2026-10-25
 
 - Replace relative README banner/gallery image paths with direct raw GitHub URLs pinned to the existing 1.1.2 assets, avoiding viewer-dependent path rewriting.

@@ -1,5 +1,12 @@
 import type { HomeAssistant, Config } from "./types.ts";
 const en = {
+  library: "Library", artists: "Artists", tracks: "Tracks", libraryScope: "Search in", myLibrary: "My library", allServices: "All services",
+  librarySearch: "Search music", libraryLoading: "Loading music…", libraryEmpty: "No results found.",
+  libraryLoadError: "Could not load music. Check Music Assistant and try again.",
+  libraryHint: "Open an artist or album to browse. Playing a playlist, album or track replaces this player’s queue.",
+  browse: "Open", back: "Back", playAlbum: "Play album", searchPrompt: "Enter a search to explore all connected services.",
+  searchLimited: "Showing up to 25 results. Refine your search to find more.", searchUnavailable: "Global search is not available in this Music Assistant integration.",
+  browseTruncated: "Some items were not returned by Music Assistant.",
   albums: "Albums", libraryType: "Music Assistant library content",
   albumSearch: "Search albums", albumLoading: "Loading albums…", albumEmpty: "No albums found in this Music Assistant library.",
   albumReplace: "Select an album to play now and replace this player’s queue.", albumLoadError: "Could not load albums. Check Music Assistant and try again.",
@@ -21,6 +28,13 @@ const en = {
   hint: "The playing player is selected automatically. Order determines priority when the card first opens.",
 };
 const it: typeof en = {
+  library: "Libreria", artists: "Artisti", tracks: "Brani", libraryScope: "Cerca in", myLibrary: "La mia libreria", allServices: "Tutti i servizi",
+  librarySearch: "Cerca musica", libraryLoading: "Caricamento musica…", libraryEmpty: "Nessun risultato trovato.",
+  libraryLoadError: "Impossibile caricare la musica. Controlla Music Assistant e riprova.",
+  libraryHint: "Apri un artista o un album per esplorarlo. Riprodurre una playlist, un album o un brano sostituisce la coda di questo lettore.",
+  browse: "Apri", back: "Indietro", playAlbum: "Riproduci album", searchPrompt: "Inserisci una ricerca per esplorare tutti i servizi collegati.",
+  searchLimited: "Sono mostrati fino a 25 risultati. Affina la ricerca per trovarne altri.", searchUnavailable: "La ricerca globale non è disponibile in questa integrazione Music Assistant.",
+  browseTruncated: "Music Assistant non ha restituito tutti gli elementi.",
   albums: "Album", libraryType: "Contenuto della libreria di Music Assistant",
   albumSearch: "Cerca album", albumLoading: "Caricamento album…", albumEmpty: "Nessun album trovato nella libreria di Music Assistant.",
   albumReplace: "Seleziona un album per riprodurlo subito e sostituire la coda di questo lettore.", albumLoadError: "Impossibile caricare gli album. Controlla Music Assistant e riprova.",

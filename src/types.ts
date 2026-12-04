@@ -15,7 +15,7 @@ export interface HomeAssistant {
   callService(domain: string, service: string, data: Record<string, unknown>): Promise<unknown>;
 }
 export type Theme = "minimal" | "minimal_small" | "classic" | "cassette";
-export type LibraryType = "playlists" | "albums";
+export type LibraryType = "playlists" | "albums" | "artists" | "tracks";
 export interface Config {
   type: string;
   entities?: string[];

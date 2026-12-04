@@ -1,3 +1,4 @@
+import { libraryTabsChecks } from './library-tabs.mjs';
 export async function playlistBrowserChecks() {
   const assert=(value,message)=>{if(!value)throw Error(message)};
   const preview=window.preview,card=preview.cards[0],entities=preview.entities;
@@ -5,7 +6,7 @@ export async function playlistBrowserChecks() {
   const find=s=>s==='.toggle' ? card.shadowRoot.querySelector('.playlist-toggle') : panel()?.shadowRoot.querySelector(s);
   const all=s=>[...(panel()?.shadowRoot.querySelectorAll(s) ?? [])];
   const settle=async()=>{await card.updateComplete;await panel()?.updateComplete};
-  const until=async(fn)=>{for(let n=0;n<400;n++){await settle();if(fn())return;await new Promise(r=>setTimeout(r,5))}throw Error('Playlist UI did not settle')};
+  const until=async(fn)=>{for(let n=0;n<400;n++){await settle();if(fn())return;await new Promise(r=>setTimeout(r,5))}throw Error('Playlist UI did not settle: '+fn.toString()+'; '+panel()?.shadowRoot.textContent)};
   const registry=entities.map((entity_id,i)=>({entity_id,platform:'music_assistant',config_entry_id:`server-${i+1}`}));
   const item=(name='Evening Jazz',uri='library://playlist/1')=>({media_type:'playlist',name,uri,image:'/dev/cover.svg'});
   const normal=async message=>message.type==='config/entity_registry/list'?registry:{response:{items:preview.library.filter(x=>x.name.toLowerCase().includes((message.service_data.search ?? '').toLowerCase())).slice(message.service_data.offset,message.service_data.offset+25)}};
@@ -37,7 +38,7 @@ export async function playlistBrowserChecks() {
   all('.playlist')[0].click();all('.playlist')[0].click();assert(count===1,'double tap protected');finishPlay();await until(()=>!all('.playlist')[0].disabled);card.hass=original;await settle();
   // Loading failure and recovery, empty result, invalid preferred target.
   preview.setMAHandler(async()=>{throw Error('Denied')});find('.toggle').click();find('.toggle').click();await until(()=>!!find('[role=alert]'));assert(!find('.retry').disabled,'connection failure is recoverable');
-  preview.setMAHandler(async message=>message.type==='config/entity_registry/list'?registry:{response:{items:[]}});find('.retry').click();await until(()=>!!find('input') && !find('[role=alert]') && find('.status')?.textContent.includes('No playlists'));
+  preview.setMAHandler(async message=>message.type==='config/entity_registry/list'?registry:{response:{items:[]}});find('.retry').click();await until(()=>!!find('input') && !find('[role=alert]') && find('.status')?.textContent.includes('No results'));
   card.setConfig({entities,theme:'minimal_small',playlist_entity:'media_player.not_ma'});await settle();find('.toggle').click();await until(()=>!!find('[role=alert]'));assert(!all('.playlist').length,'invalid explicit destination never redirects');
   // Hidden option and absent integration leave the regular card alone.
   card.setConfig({entities,show_playlists:false});await settle();assert(!panel(),'button can be hidden');
@@ -75,7 +76,7 @@ export async function playlistBrowserChecks() {
     }
     if(theme==='cassette' || theme==='minimal_small') {
       const buttons=[...card.shadowRoot.querySelectorAll('.transport button')];
-      assert(JSON.stringify(buttons.map(b=>b.getAttribute('aria-label')))===JSON.stringify(['Playlists','Previous track',card.shadowRoot.querySelector('.primary').getAttribute('aria-label'),'Next track','Volume']),'Tape Deck control order');
+      assert(JSON.stringify(buttons.map(b=>b.getAttribute('aria-label')))===JSON.stringify(['Library','Previous track',card.shadowRoot.querySelector('.primary').getAttribute('aria-label'),'Next track','Volume']),'Tape Deck control order');
       const play=buttons[2].getBoundingClientRect();
       assert(Math.abs(play.left+play.width/2-(transport.left+transport.width/2))<1,'Tape Deck play is centered');
       if(theme==='cassette') assert(buttons.every(b=>Math.abs(b.getBoundingClientRect().width-toggle.width)<1),'Tape Deck keys have equal widths');
@@ -103,10 +104,10 @@ export async function playlistBrowserChecks() {
   preview.setStates(structuredClone(original.states));
   card.setConfig({entities,theme:'classic',library_type:'albums',playlist_entity:entities[1]});await settle();
   const albums=Array.from({length:26},(_,i)=>({media_type:'album',name:i ? 'Album '+i : 'Blue Note',uri:'library://album/'+i,...(i ? {} : {image:'/dev/cover.svg'})}));
-  preview.setMAHandler(async message=>message.type==='config/entity_registry/list' ? registry : {response:{items:albums.filter(x=>x.name.toLowerCase().includes(message.service_data.search ?? '')).slice(message.service_data.offset,message.service_data.offset+25)}});
-  assert(find('.toggle').getAttribute('aria-label')==='Albums','album mode labels the picker');
-  await open();assert(find('input').placeholder==='Search albums','album mode localizes search');
-  assert(find('.hint').textContent.includes('Select an album'),'album mode warns before replacing the queue');
+  preview.setMAHandler(async message=>message.type==='config/entity_registry/list' ? registry : message.type==='media_player/browse_media' ? {children:[{media_class:'track',title:'Album track',media_content_id:'library://track/1'}]} : {response:{items:albums.filter(x=>x.name.toLowerCase().includes(message.service_data.search ?? '')).slice(message.service_data.offset,message.service_data.offset+25)}});
+  assert(find('.toggle').getAttribute('aria-label')==='Library','entry point is a unified library');
+  await open();assert(find('input').placeholder==='Search music','album mode localizes search');
+  assert(find('.hint').textContent.includes('replaces this player'),'album mode warns before replacing the queue');
   assert(all('.playlist')[0].querySelector('img')?.getAttribute('src')?.endsWith('/dev/cover.svg'),'album shows resolved artwork');
   assert(!!all('.playlist')[1].querySelector('.art svg'),'album without artwork shows fallback');
   assert(find('#playlist-player').value===entities[1],'album keeps explicit destination');
@@ -116,7 +117,7 @@ export async function playlistBrowserChecks() {
   assert(preview.wsCalls.at(-1).service_data.config_entry_id==='server-2' && preview.wsCalls.at(-1).service_data.search==='blue' && preview.wsCalls.at(-1).service_data.media_type==='album','album search follows the chosen integration');
   const albumPlays=()=>preview.calls.filter(x=>x.domain==='music_assistant' && x.data.media_type==='album');
   assert(!albumPlays().length,'album browsing does not play media');
-  all('.playlist')[0].click();await until(()=>albumPlays().length===1);
+  all('.playlist')[0].click();await until(()=>!!find('.play-album') && !find('.play-album').disabled);assert(!albumPlays().length,'opening album does not play');find('.play-album').click();await until(()=>albumPlays().length===1);
   assert(JSON.stringify(albumPlays()[0].data)===JSON.stringify({entity_id:entities[1],media_id:albums[0].uri,media_type:'album',enqueue:'replace'}),'exact album and target sent with replace semantics');
   // Editor emits library options; native selector contract is integration-filtered.
   const editor=document.createElement('vinylmatrix-card-editor');editor.hass=card.hass;editor.setConfig({type:'custom:vinylmatrix-card',entities});document.body.append(editor);await editor.updateComplete;
@@ -124,9 +125,7 @@ export async function playlistBrowserChecks() {
   let config;editor.addEventListener('config-changed',e=>config=e.detail.config);
   const setting=editor.shadowRoot.querySelector('#show-playlists');setting.value='false';setting.dispatchEvent(new Event('change',{bubbles:true}));await editor.updateComplete;assert(config.show_playlists===false,'editor hides button');
   setting.value='true';setting.dispatchEvent(new Event('change',{bubbles:true}));await editor.updateComplete;
-  const library=editor.shadowRoot.querySelector('#library-type');assert(library.value==='playlists','library setting defaults to playlists');
-  library.value='albums';library.dispatchEvent(new Event('change',{bubbles:true}));await editor.updateComplete;
-  assert(config.library_type==='albums','editor saves album mode');
+  assert(!editor.shadowRoot.querySelector('#library-type'),'library choice is in the panel, not editor');
   if(!customElements.get('ha-selector'))customElements.define('ha-selector',class extends HTMLElement{});await editor.updateComplete;await new Promise(r=>setTimeout(r,0));await editor.updateComplete;
   const picker=[...editor.shadowRoot.querySelectorAll('ha-selector')].find(x=>x.selector?.entity?.filter?.integration==='music_assistant');assert(!!picker,'native selector restricts Music Assistant players');
   picker.dispatchEvent(new CustomEvent('value-changed',{detail:{value:entities[1]},bubbles:true}));assert(config.playlist_entity===entities[1],'editor preferred player');editor.remove();
@@ -135,4 +134,6 @@ export async function playlistBrowserChecks() {
 export async function checkPlaylists(page) {
   await page.goto(process.env.PREVIEW_URL ?? 'http://127.0.0.1:5177');await page.waitForFunction(()=>!!window.preview);
   console.log(await page.evaluate(playlistBrowserChecks));
+  await page.goto(process.env.PREVIEW_URL ?? 'http://127.0.0.1:5177');await page.waitForFunction(()=>!!window.preview);
+  console.log(await page.evaluate(libraryTabsChecks));
 }

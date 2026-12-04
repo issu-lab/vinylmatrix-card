@@ -171,3 +171,16 @@ The editor uses `ha-selector` with `entity.filter.domain: media_player` and excl
 
 
 [Back to the project overview](../README.md)
+
+
+## Local library-tabs update — 2026-12-04
+
+The four tabs use the existing authenticated Home Assistant connection. `get_library` remains paginated with `offset` for saved items. Global `search` is scoped to the selected integration entry and singular media type, with `library_only: false` and a limit of 25; it has no offset contract, so the UI asks the user to refine a full result set. Empty global queries do not call the service. Missing search support is shown explicitly.
+
+Artist and album rows navigate via `media_player/browse_media`, using the pinned entity and the exact returned URI. Artist children are albums and album children are tracks; their returned order is preserved. Playback uses the item type, even inside another tab, and replaces the target queue only after an explicit play action. Generation guards invalidate late list/search/browse responses. Controls are locked while starting playback; errors do not automatically repeat playback.
+
+The legacy `library_type` setting remains accepted as an initial tab, but the editor no longer fixes the content category. The last selected tab is retained in component memory when closing and reopening; it is not persisted across browser reloads or card recreation.
+
+Browser coverage is in `tests/library-tabs.mjs`, shared by Chromium, WebKit and the optional Firefox runner. `CAPTURE_LIBRARY=1` captures light/dark panel previews to `/tmp/vinylmatrix-library-tabs-<color>.png`. These captures use the real bundled card and simulated services, not live Home Assistant playback.
+
+Local verification passed: TypeScript, unit/documentation/distribution tests, reproducible production build, Firefox regressions across 32 theme/color/width combinations, and the new tab/navigation suite including eight 240 px theme/color layouts. Light and dark screenshots were visually inspected. Chromium/WebKit reruns and live Home Assistant validation remain pending; no push, release or live playback was performed for this update.

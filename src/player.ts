@@ -22,7 +22,7 @@ export function normalizeConfig(config: Config): NormalizedConfig {
   if (config.name !== undefined && typeof config.name !== "string") throw new Error("VinylMatrix: name must be text.");
   if (config.show_playlists !== undefined && typeof config.show_playlists !== "boolean") throw new Error("VinylMatrix: show_playlists must be boolean.");
   if (config.playlist_entity !== undefined && (typeof config.playlist_entity !== "string" || !/^media_player\.[a-z0-9_]+$/.test(config.playlist_entity))) throw new Error("VinylMatrix: playlist_entity must be a media_player.");
-  if (config.library_type !== undefined && config.library_type !== "playlists" && config.library_type !== "albums") throw new Error("VinylMatrix: library_type must be playlists or albums.");
+  if (config.library_type !== undefined && config.library_type !== "playlists" && config.library_type !== "albums" && config.library_type !== "artists" && config.library_type !== "tracks") throw new Error("VinylMatrix: library_type must be playlists, albums, artists or tracks.");
   return { ...config, library_type: config.library_type ?? "playlists", entities: [...new Set(ids)], theme, color_mode: config.color_mode ?? "auto", language: config.language ?? "auto" };
 }
 
