@@ -16,4 +16,5 @@
 
 ## Presentation
 
-- Activate the supplied `assets/vinylmatrix-social-preview.png` in GitHub repository settings under **Social preview**. The image is published, but the custom preview is not yet configured.
+- At stable publication, publish the prepared magenta banner and footer through the existing README URLs, then verify GitHub/HACS rendering.
+- Upload the updated `assets/vinylmatrix-social-preview.png` in GitHub repository settings under **Social preview**. The newly prepared magenta artwork is local; verify the active preview after uploading it.
