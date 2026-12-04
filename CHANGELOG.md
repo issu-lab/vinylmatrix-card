@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — library tabs
+## 1.2.0-beta.2 — 2026-12-04
 
 - Pass local logic, documentation, distribution and TypeScript/build checks plus Firefox library regressions, new navigation tests and narrow light/dark layouts. Chromium/WebKit and live Home Assistant follow-ups remain in the roadmap.
 

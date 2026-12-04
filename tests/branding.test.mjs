@@ -10,7 +10,8 @@ test('README uses banner first, status and shared public structure without dupli
   const titles=['Project Status','Why It Exists','Features','How It Works','Interface','Installation','Configuration','Known Limitations','Documentation','License'];
   const positions=titles.map(title=>readme.indexOf('## '+title));
   assert.ok(positions.every((p,i)=>p>=0 && (i===0 || p>positions[i-1])));
-  assert.match(readme,/🟢 Stable/);assert.ok(readme.includes('`'+JSON.parse(read('package.json')).version+'` — stable'));
+  const version=JSON.parse(read('package.json')).version;
+  assert.ok(readme.includes('`'+version+'` — '+(version.includes('-')?'beta':'stable')));
   assert.equal(/status-experimental|Live Home Assistant validation is still pending|simulated players only/.test(readme),false);
 });
 test('footer has exact HACS-safe raw URL, destination and width',()=>{
@@ -59,4 +60,10 @@ test('README gallery uses eight equally sized theme previews without legacy coll
   assert.ok(readme.includes('| Light | Dark |'));
   assert.equal(/!\[[^\]]*\]\((?:\.\/)?assets\//.test(readme),false,'README images must use direct URLs');
   assert.equal(readme.includes('assets/themes-'),false);
+});
+
+test('library panel preview uses a release-pinned raw image URL',()=>{
+ const png=read('assets/library-tabs-dark.png');
+ assert.equal(png.readUInt32BE(16),520);assert.ok(png.readUInt32BE(20)>500);
+ assert.ok(readme.includes('https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v'+JSON.parse(read('package.json')).version+'/assets/library-tabs-dark.png'));
 });

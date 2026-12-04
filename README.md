@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![Status](https://img.shields.io/badge/status-stable-2ea44f?style=flat-square)](#project-status)
+[![Status](https://img.shields.io/badge/status-beta-f0ad4e?style=flat-square)](#project-status)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-dashboard-41BDF5?style=flat-square&logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
 [![Marketplace / HACS](https://img.shields.io/badge/Marketplace%20%2F%20HACS-custom_repository-C346F4?style=flat-square)](#installation)
 [![License](https://img.shields.io/badge/license-MIT-C346F4?style=flat-square)](LICENSE)
@@ -17,16 +17,17 @@ VinylMatrix brings album artwork and animated turntable or cassette mechanisms t
 
 ## Project Status
 
-**Local beta update, not published:** the library panel now has Playlist, Album, Artist and Track tabs, shared search, a library/all-services scope and artist → album → track navigation. The stable release referenced below remains unchanged.
+**Beta 1.2.0-beta.2:** the library panel now has Playlist, Album, Artist and Track tabs, shared search, a library/all-services scope and artist → album → track navigation. The stable release referenced below remains unchanged.
 
 | Field | Current state |
 |---|---|
-| **Maturity** | 🟢 Stable |
+| **Maturity** | 🟡 Beta — library tabs |
 | **Used in my homelab** | ✅ Regular use in Home Assistant |
-| **Recommended for everyday use** | ✅ For the documented features |
+| **Recommended for everyday use** | Use stable 1.1.3; this beta is for testing |
 | **Setup difficulty** | 🟡 Intermediate — custom repository |
 | **Documentation** | ✅ Installation, configuration and development |
-| **Current version** | `1.1.3` — stable ([release](https://github.com/issu-lab/vinylmatrix-card/releases/tag/v1.1.3)) |
+| **Current version** | `1.2.0-beta.2` — beta ([pre-release](https://github.com/issu-lab/vinylmatrix-card/releases/tag/v1.2.0-beta.2)) |
+| **Stable release** | `1.1.3` — unchanged |
 | **Validation** | Automated logic, packaging and browser checks; see [development](docs/development.md#release-113) for release evidence. The maintainer reports playlist playback works; targeted player edge cases and Marketplace installation/migration on 2026.11 remain to be verified. |
 | **Distribution** | Custom repository: Marketplace on Home Assistant 2026.11+, HACS on earlier versions; not in the shared default catalog |
 
@@ -103,7 +104,7 @@ The eight previews below show version 1.1.1, with the Playlist button visible in
 
 ## Installation
 
-The buttons below open VinylMatrix Card in your Home Assistant instance. Install or update to **1.1.3** to use Music Assistant playlists and the compact layout, then reload the browser to load the updated module.
+The buttons below open VinylMatrix Card in your Home Assistant instance. The stable release remains **1.1.3**. To test the new library panel, enable beta versions for this repository in HACS and select **1.2.0-beta.2**, then reload the browser to load the updated module.
 
 ### Marketplace — Home Assistant 2026.11 and later
 
@@ -184,6 +185,10 @@ SL1200’s 33/45 buttons change the record animation speed only: 33 uses 12 seco
 Configurations saved with the retired `vinyl` or `ambient` style open Vinyl automatically.
 
 ### Music Assistant library
+
+![Music Assistant library tabs in dark mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.0-beta.2/assets/library-tabs-dark.png)
+
+Actual beta card with simulated music data, shown in Italian. The same panel follows each theme’s light/dark colors.
 
 **Playlist controls in 1.1.1:** Vinyl places the icon-only Playlist button in the free lower-left control slot, restoring the full progress bar. SL1200 uses a text-only Playlist key inside the deck, at the lower-right corner beneath a shortened, aligned volume slider, with the same dark rectangular finish as the 33/45 keys. Tape Deck places five matching keys in the order Playlist, Previous, Play/Pause, Next, Volume, with Play/Pause centered. The compact Minimal uses the same five-control order, with an icon-only Playlist button beside Previous, centered Play/Pause and a full progress bar. Without Music Assistant or with playlists disabled, the original controls remain. A closed playlist panel uses no extra row.
 
