@@ -3,7 +3,6 @@
 ## Library-tabs beta
 
 - Verify the four tabs, global provider search and artist/album browsing in Gianluca’s Home Assistant, including actual playback, non-admin users and grouped destinations.
-- Run Chromium/WebKit and remote CI on this update before publishing a new beta; publication requires a separate request.
 
 ## Follow-up validation — 1.1.1
 

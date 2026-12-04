@@ -184,3 +184,8 @@ The legacy `library_type` setting remains accepted as an initial tab, but the ed
 Browser coverage is in `tests/library-tabs.mjs`, shared by Chromium, WebKit and the optional Firefox runner. `CAPTURE_LIBRARY=1` captures light/dark panel previews to `/tmp/vinylmatrix-library-tabs-<color>.png`. These captures use the real bundled card and simulated services, not live Home Assistant playback.
 
 Local verification passed: TypeScript, unit/documentation/distribution tests, reproducible production build, Firefox regressions across 32 theme/color/width combinations, and the new tab/navigation suite including eight 240 px theme/color layouts. Light and dark screenshots were visually inspected. Chromium/WebKit reruns and live Home Assistant validation remain pending; no push, release or live playback was performed for this update.
+
+
+## Release 1.2.0-beta.2 — 2026-12-04
+
+Published from `e863f6535bd68569b44677ce558085d27fdbd5f4` after [workflow 47278454477](https://github.com/issu-lab/vinylmatrix-card/actions/runs/47278454477) passed, including Chromium, WebKit and HACS. The public release module matches the tested bundle (SHA-256 `6cda3e8f9f6a836a007c147917b05364205d5baaf46e120f426a86b122560bf3`). The release-pinned README panel image was downloaded publicly and matches the committed screenshot. The release is a prerelease, stable Latest remains v1.1.3, and main remains `410158d9ab8683ca0858c6f97072a734c664baf2`. Live Home Assistant validation remains open; issue #1 was not modified.

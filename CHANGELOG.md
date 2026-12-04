@@ -2,7 +2,7 @@
 
 ## 1.2.0-beta.2 — 2026-12-04
 
-- Pass local logic, documentation, distribution and TypeScript/build checks plus Firefox library regressions, new navigation tests and narrow light/dark layouts. Chromium/WebKit and live Home Assistant follow-ups remain in the roadmap.
+- Pass local logic, documentation, distribution and TypeScript/build checks plus Firefox library regressions, new navigation tests and narrow light/dark layouts. Chromium/WebKit and HACS subsequently passed in release workflow 47278454477. Public module and README image downloads match committed files; live Home Assistant follow-ups remain in the roadmap.
 
 - Replace the fixed Playlist/Album mode with four in-panel tabs: Playlists, Albums, Artists and Tracks. Keep shared query text across tabs and remember the last tab for the mounted card instance.
 - Add My library / All services search, preserving real library pagination and reporting the 25-result global-search limit without inventing pagination.
