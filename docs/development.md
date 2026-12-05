@@ -226,3 +226,13 @@ Local checks cover canonical/legacy theme equivalence, editor saves preserving
 other options, both color modes, background toggle, artwork failure/recovery and
 the legacy-layout regression. Chromium, Firefox and WebKit pass their browser suites;
 TypeScript, build, unit, branding and distribution checks also pass. CI and physical Galaxy S8 checks remain separate release/live verification steps.
+
+Published beta.3 from `2b89b0107a27c77c414f1f4158d04e740a7220cc` after
+[validation 47527110104](https://github.com/issu-lab/vinylmatrix-card/actions/runs/47527110104)
+passed Chromium, WebKit, HACS, build reproducibility and all package checks.
+The unauthenticated public download is 112,380 bytes and matches the commit
+(SHA-256 `bb3c9aa76a39afeefa0407db19f31f5aed54ce47def22d1c3f26c61822028530`).
+The banner, social preview, library screenshot and all eight theme previews were
+also downloaded publicly and matched byte-for-byte. The tag is a pre-release;
+Latest remains v1.1.3 and main remains unchanged. Physical Galaxy S8/Home
+Assistant validation is still required.

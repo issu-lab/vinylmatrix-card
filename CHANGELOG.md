@@ -2,6 +2,8 @@
 
 ## 1.2.0-beta.3 — 2026-12-05
 
+- Publish the pre-release after CI 47527110104 passes Chromium, WebKit, HACS and package checks. Public module and all referenced beta images match the tested commit byte-for-byte. Latest remains 1.1.3.
+
 - Align editor and YAML names: Vinyl (`vinyl`), SL1200 (`sl1200`), Tape Deck (`tape_deck`), Compact (`compact`). Accept all legacy values without changing layout and emit canonical names after GUI edits.
 - Add subtle 12 px corners to Vinyl and an optional artwork-colored blurred gradient to Vinyl and Compact, on by default. `artwork_background: false` restores the previous background; failed/missing artwork falls back automatically.
 - Refresh the eight equal-size README previews and rename Compact image assets. Verify theme migration, preserved options, background toggle and artwork failure/recovery in Chromium and Firefox.
