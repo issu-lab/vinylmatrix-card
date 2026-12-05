@@ -1,3 +1,4 @@
+import {legacyLayoutChecks} from './legacy-layout.mjs';
 import { checkPlaylists } from './playlists.mjs';
 import { checkMinimalSmall } from './minimal-small.mjs';
 import { captureThemeScreenshots } from './screenshots.mjs';
@@ -16,6 +17,8 @@ const card=page.locator('vinylmatrix-card').first();
 async function reset(){await page.goto(process.env.PREVIEW_URL ?? 'http://127.0.0.1:5177');await card.locator('.card').waitFor();}
 async function states(fn){await page.evaluate(fn);await page.evaluate(()=>Promise.all(window.preview.cards.map(c=>c.updateComplete)));}
 try {
+  await reset();
+  console.log(await page.evaluate(legacyLayoutChecks));
   await reset();
   assert.equal(await page.locator('vinylmatrix-card .card').count(),4);
   assert.equal(await card.locator('.rotor').evaluate(e=>getComputedStyle(e).animationPlayState),'running');

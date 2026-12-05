@@ -223,6 +223,8 @@ entity: media_player.living_room
 
 ## Known Limitations
 
+- The next update includes a local, tested layout fallback for WebViews without CSS container units. It reserves space for the Vinyl platter and scales all themes from the card width. The reported Galaxy S8 overlap was reproduced by rejecting container-unit declarations; validation on that phone is still pending. This fix is not included in the published beta.2 yet.
+
 - The stable designation is based on regular Home Assistant use and automated regression tests. Compatibility with every media player integration or Home Assistant version is not guaranteed.
 - Browser scenarios run in Chromium, with additional Vinyl layout checks in WebKit and shared tonearm/Tape Deck geometry, playback and motion checks in both engines. There is no exhaustive compatibility matrix covering physical devices and Home Assistant versions.
 - Available controls depend on the features reported by the selected player. Unsupported controls are disabled.

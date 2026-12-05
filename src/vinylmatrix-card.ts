@@ -17,6 +17,8 @@ import "./playlists.ts";
 import type { VinylMatrixPlaylists } from "./playlists.ts";
 import { hasMusicAssistant } from "./music-assistant.ts";
 
+import { observeLegacyLayout } from "./legacy-layout.ts";
+
 type Slider = "seek" | "volume";
 interface Gesture { kind: Slider; entity: string; key: string; value: number; canceled?: boolean }
 
@@ -40,6 +42,7 @@ export class VinylMatrixCard extends LitElement {
   private gesture?: Gesture;
   private timer?: ReturnType<typeof setInterval>;
   private commandGeneration = 0;
+  private stopLegacyLayout?: () => void;
 
   static async getConfigElement() {
     if (!customElements.get("ha-selector")) {
@@ -68,10 +71,13 @@ export class VinylMatrixCard extends LitElement {
   connectedCallback() {
     super.connectedCallback();
     document.addEventListener("visibilitychange",this.visibilityChanged);
+    this.stopLegacyLayout = observeLegacyLayout(this, VinylMatrixCard.styles.map(style => style.cssText).join("\n"));
     this.requestUpdate();
   }
   disconnectedCallback() {
     super.disconnectedCallback();
+    this.stopLegacyLayout?.();
+    this.stopLegacyLayout = undefined;
     document.removeEventListener("visibilitychange",this.visibilityChanged);
     this.stopTimer();
     this.gesture=undefined;

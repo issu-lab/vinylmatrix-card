@@ -189,3 +189,21 @@ Local verification passed: TypeScript, unit/documentation/distribution tests, re
 ## Release 1.2.0-beta.2 — 2026-12-04
 
 Published from `e863f6535bd68569b44677ce558085d27fdbd5f4` after [workflow 47278454477](https://github.com/issu-lab/vinylmatrix-card/actions/runs/47278454477) passed, including Chromium, WebKit and HACS. The public release module matches the tested bundle (SHA-256 `6cda3e8f9f6a836a007c147917b05364205d5baaf46e120f426a86b122560bf3`). The release-pinned README panel image was downloaded publicly and matches the committed screenshot. The release is a prerelease, stable Latest remains v1.1.3, and main remains `410158d9ab8683ca0858c6f97072a734c664baf2`. Live Home Assistant validation remains open; issue #1 was not modified.
+
+## Legacy container layout fallback
+
+`src/legacy-layout.ts` activates only if `CSS.supports` rejects container units or
+inline-size containers. It resolves the card's existing CSS against its own
+untransformed width and evaluates the existing max-width container breakpoints.
+ResizeObserver updates the fallback when the card changes size; disconnect
+removes listeners and restores the original styles. This is not a general CSS
+polyfill: newly added container-query syntax must be supported explicitly.
+
+`tests/legacy-layout.mjs` first rejects cqi declarations to reproduce the zero-height
+Vinyl deck and overlap, then compares native and fallback geometry/font sizes
+for four themes, two colors and widths 240/320/360/480. It also checks resize,
+hide/show and reconnect. Chromium and Firefox pass, alongside existing theme,
+tonearm and library tests. This simulates missing CSS capabilities, not the
+Galaxy S8 browser itself; its WebView version and physical validation remain open.
+WebKit regression is wired into the suite but could not run locally because its
+binary is not installed. No live playback or dashboard changes were made.

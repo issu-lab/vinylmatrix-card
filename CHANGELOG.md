@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Reproduce the Vinyl platter overlapping metadata when container-unit declarations are rejected. Add a feature-detected, card-width fallback for all theme dimensions and responsive breakpoints, with resize/reconnect cleanup; native supporting browsers keep their existing CSS.
+- Verify 32 native/fallback layouts and resize/visibility/reconnect in Chromium and Firefox, plus the existing player, library and theme regressions. Real Galaxy S8 validation and WebKit remain pending.
+
 - Complete the approved magenta branding migration in the embedded iSSU wordmark of the banner and social preview. Preserve canonical dimensions and layout; prepare assets locally for the stable release.
 
 ## 1.2.0-beta.2 — 2026-12-04

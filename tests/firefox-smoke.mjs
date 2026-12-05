@@ -1,3 +1,4 @@
+import {legacyLayoutChecks} from './legacy-layout.mjs';
 // Optional smoke test using an already installed Firefox and its loopback BiDi endpoint.
 // Launch a disposable profile with: firefox --headless --no-remote --profile /tmp/vinylmatrix-firefox-profile --remote-debugging-port 9222
 import {prepareThemeFrame,themeImageNames} from './screenshots.mjs';
@@ -22,6 +23,8 @@ try {
   await navigate();
   await evaluate('new Promise((resolve,reject)=>{let n=0;const t=setInterval(()=>{if(window.preview){clearInterval(t);resolve(true)}else if(++n>100){clearInterval(t);reject(Error("Preview did not load"))}},50)})');
   console.log('Preview loaded; checking card behavior');
+  console.log(await evaluate(`(${legacyLayoutChecks.toString()})()`));
+  await navigate();
   if(process.env.TEST_SUITE !== 'playlists') console.log(await evaluate(`(${minimalSmallChecks.toString()})()`));
   await navigate();
   console.log(await evaluate(`(${playlistBrowserChecks.toString()})()`));

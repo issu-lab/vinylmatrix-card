@@ -1,5 +1,10 @@
 # VinylMatrix Card roadmap
 
+## Galaxy S8 layout validation
+
+- After an authorized release/install, reload VinylMatrix on the Galaxy S8 and verify Vinyl in portrait and landscape: platter above title/artist, readable seek and transport controls, tonearm visible and parked while idle. Record the Android System WebView/browser version; the actual device cause is not yet confirmed. No dashboard changes are needed.
+- Run the new legacy-layout regression on WebKit in CI; the local WebKit binary is unavailable. Chromium and Firefox pass the simulated missing-container-unit case and all 32 native/fallback theme/color/width comparisons.
+
 ## Library-tabs beta
 
 - Verify the four tabs, global provider search and artist/album browsing in Gianluca’s Home Assistant, including actual playback, non-admin users and grouped destinations.
