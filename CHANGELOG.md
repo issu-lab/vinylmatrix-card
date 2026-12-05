@@ -7,7 +7,7 @@
 - Refresh the eight equal-size README previews and rename Compact image assets. Verify theme migration, preserved options, background toggle and artwork failure/recovery in Chromium and Firefox.
 
 - Reproduce the Vinyl platter overlapping metadata when container-unit declarations are rejected. Add a feature-detected, card-width fallback for all theme dimensions and responsive breakpoints, with resize/reconnect cleanup; native supporting browsers keep their existing CSS.
-- Verify 32 native/fallback layouts and resize/visibility/reconnect in Chromium and Firefox, plus the existing player, library and theme regressions. Real Galaxy S8 validation and WebKit remain pending.
+- Verify 32 native/fallback layouts and resize/visibility/reconnect in Chromium and Firefox, plus the existing player, library and theme regressions. Real Galaxy S8 validation remains pending. Apply fallback resize writes in the next animation frame to avoid WebKit observer loops.
 
 - Complete the approved magenta branding migration in the embedded iSSU wordmark of the banner and social preview. Preserve canonical dimensions and layout; include the approved banner in this beta README.
 

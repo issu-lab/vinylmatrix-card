@@ -205,8 +205,9 @@ for four themes, two colors and widths 240/320/360/480. It also checks resize,
 hide/show and reconnect. Chromium and Firefox pass, alongside existing theme,
 tonearm and library tests. This simulates missing CSS capabilities, not the
 Galaxy S8 browser itself; its WebView version and physical validation remain open.
-WebKit regression is wired into the suite but could not run locally because its
-binary is not installed. No live playback or dashboard changes were made.
+WebKit is included in the regression suite. Its resize check waits for observed
+geometry instead of a fixed delay. Fallback style writes run in requestAnimationFrame
+to avoid WebKit ResizeObserver notification loops. No live playback or dashboard changes were made.
 
 ## Release 1.2.0-beta.3 — 2026-12-05
 
@@ -223,6 +224,5 @@ corner radius, including when Home Assistant sets a zero radius globally.
 
 Local checks cover canonical/legacy theme equivalence, editor saves preserving
 other options, both color modes, background toggle, artwork failure/recovery and
-the legacy-layout regression. Chromium and Firefox pass all their browser suites;
-TypeScript, build, unit, branding and distribution checks also pass. CI WebKit
-and physical Galaxy S8 checks are separate release/live verification steps.
+the legacy-layout regression. Chromium, Firefox and WebKit pass their browser suites;
+TypeScript, build, unit, branding and distribution checks also pass. CI and physical Galaxy S8 checks remain separate release/live verification steps.

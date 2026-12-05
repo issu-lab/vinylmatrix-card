@@ -29,12 +29,21 @@ export function observeLegacyLayout(host: HTMLElement, source: string): () => vo
     style.textContent = legacyLayoutCss(source, width);
     host.shadowRoot.append(style);
   };
-  const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(update);
+  // Updating height-dependent CSS during ResizeObserver delivery can trigger
+  // WebKit's undelivered-notification loop. Apply changes in the next frame.
+  let frame: number | undefined;
+  const scheduleUpdate = () => {
+    if (frame !== undefined) return;
+    frame = requestAnimationFrame(() => { frame = undefined; update(); });
+  };
+  const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(scheduleUpdate);
   observer?.observe(host);
-  window.addEventListener('resize', update);
+  window.addEventListener('resize', scheduleUpdate);
   update();
   return () => {
-    observer?.disconnect(); window.removeEventListener('resize', update); style.remove();
+    observer?.disconnect(); window.removeEventListener('resize', scheduleUpdate);
+    if (frame !== undefined) cancelAnimationFrame(frame);
+    style.remove();
     if (sheets) root.adoptedStyleSheets = sheets;
     originalStyles.forEach(style => root.append(style));
   };
