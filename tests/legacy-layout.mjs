@@ -31,8 +31,15 @@ export async function legacyLayoutChecks() {
       count++;
     }
     parent.style.width='360px';card.setConfig({entities:window.preview.entities,theme:'minimal',color_mode:'light'});await settle();
-    const before=rect('.deck')[3];parent.style.width='280px';await settle();
-    assert(rect('.deck')[3]<before && Math.abs(rect('.deck')[3]-280*.837)<1,'fallback responds to resize');
+    // ResizeObserver delivery is asynchronous and can be throttled in mobile WebKit.
+    // Wait for the observable geometry, rather than assuming a fixed 100 ms delay.
+    const waitForDeck=async(width)=>{
+      const deadline=Date.now()+4000;
+      while(Math.abs(rect('.deck')[3]-width*.837)>=1 && Date.now()<deadline) await new Promise(r=>setTimeout(r,50));
+      assert(Math.abs(rect('.deck')[3]-width*.837)<1,`fallback resize to ${width}: host=${card.clientWidth}, deck=${rect('.deck')[3]}`);
+    };
+    await waitForDeck(360);const before=rect('.deck')[3];parent.style.width='280px';await waitForDeck(280);
+    assert(rect('.deck')[3]<before,'fallback responds to resize');
     parent.style.display='none';await settle();parent.style.display='';await settle();
     assert(rect('.deck')[3]>230,'fallback survives hidden and shown card');
     reconnect();await settle();assert(root.querySelectorAll('style[data-legacy-layout]').length===1,'reconnect does not duplicate fallback');
