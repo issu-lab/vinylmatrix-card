@@ -1,3 +1,4 @@
+import {themeOptionsChecks} from './theme-options.mjs';
 import {legacyLayoutChecks} from './legacy-layout.mjs';
 import { checkPlaylists } from './playlists.mjs';
 import { checkMinimalSmall } from './minimal-small.mjs';
@@ -18,6 +19,9 @@ async function reset(){await page.goto(process.env.PREVIEW_URL ?? 'http://127.0.
 async function states(fn){await page.evaluate(fn);await page.evaluate(()=>Promise.all(window.preview.cards.map(c=>c.updateComplete)));}
 try {
   await reset();
+  console.log(await page.evaluate(themeOptionsChecks));
+  await page.reload();
+  await page.waitForFunction(()=>!!window.preview);
   console.log(await page.evaluate(legacyLayoutChecks));
   await reset();
   assert.equal(await page.locator('vinylmatrix-card .card').count(),4);
@@ -86,14 +90,14 @@ try {
   await reset();
   await page.evaluate(()=>{const editor=document.createElement('vinylmatrix-card-editor');editor.hass=window.preview.cards[0].hass;editor.setConfig({type:'custom:vinylmatrix-card',entities:window.preview.entities,theme:'minimal'});editor.addEventListener('config-changed',e=>window.editorConfig=e.detail.config);document.body.append(editor)});
   const editor=page.locator('vinylmatrix-card-editor');
-  await editor.locator('#theme').selectOption('classic');
-  assert.equal(await page.evaluate(()=>window.editorConfig.theme),'classic');
-  await editor.locator('#theme').selectOption('cassette');
-  assert.equal(await page.evaluate(()=>window.editorConfig.theme),'cassette');
+  await editor.locator('#theme').selectOption('sl1200');
+  assert.equal(await page.evaluate(()=>window.editorConfig.theme),'sl1200');
+  await editor.locator('#theme').selectOption('tape_deck');
+  assert.equal(await page.evaluate(()=>window.editorConfig.theme),'tape_deck');
   await editor.getByRole('button',{name:'Remove player 2'}).click();
   assert.equal(await page.evaluate(()=>window.editorConfig.entities.length),1);
   pass('visual editor emits theme and ordered-player changes');
-  assert.deepEqual(await editor.locator('#theme option').evaluateAll(options=>options.map(o=>o.value)),['minimal','minimal_small','classic','cassette']);
+  assert.deepEqual(await editor.locator('#theme option').evaluateAll(options=>options.map(o=>o.value)),['vinyl','compact','sl1200','tape_deck']);
   await page.evaluate(()=>{const editor=document.querySelector('vinylmatrix-card-editor');const hass=structuredClone(window.preview.states);hass['media_player.office'].attributes.friendly_name='Kitchen speaker';hass['light.kitchen']={entity_id:'light.kitchen',state:'on',attributes:{friendly_name:'Kitchen light'}};editor.hass={...window.preview.cards[0].hass,states:hass};});
   const search=editor.getByRole('searchbox',{name:'Search media players 1'});
   await search.fill('KITCHEN');

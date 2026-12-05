@@ -4,7 +4,7 @@ import { css } from "lit";
 export const minimalStyles = css`
   .card.minimal {
     --surface:#dedbd6; --ink:#292827; --muted:#615e5a; --line:#57534d55;
-    padding:0 0 8.7cqi; border:0;
+    padding:0 0 8.7cqi; border:0; border-radius:12px;
     background:radial-gradient(ellipse at 23% 14%,#eeeae244,transparent 60%),linear-gradient(145deg,#dedbd6,#bcb8b1);
   }
   .card.minimal.dark {
@@ -14,6 +14,11 @@ export const minimalStyles = css`
   }
   .minimal .backdrop { opacity:.22; filter:blur(4cqi) saturate(.08); inset:-8%; width:116%; height:116%; }
   .minimal::after { content:""; position:absolute; z-index:-1; inset:0; pointer-events:none; background:linear-gradient(180deg,transparent 48%,var(--surface) 100%); opacity:.55; }
+  /* Use the artwork itself as a smooth color field: no canvas/CORS sampling.
+     Neutral overlays keep both color modes readable, including bright covers. */
+  .card.artwork-background .backdrop { filter:blur(60px) saturate(.8); opacity:1; inset:-90px; width:calc(100% + 180px); height:calc(100% + 180px); }
+  .card.artwork-background::after { content:""; position:absolute; z-index:-1; inset:0; pointer-events:none; opacity:1; background:linear-gradient(155deg,#ffffffe0,#ffffffa8 52%,#ffffffcc); }
+  .card.dark.artwork-background::after { background:linear-gradient(155deg,#151923b3,#151923c9 52%,#151923eb); }
   /* WebKit can collapse an empty aspect-ratio grid item to 0 × 0. */
   .minimal .stage { display:block; }
   .minimal .deck { width:100%; height:83.7cqi; aspect-ratio:auto; }

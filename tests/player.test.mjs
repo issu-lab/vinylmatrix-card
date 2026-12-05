@@ -9,8 +9,8 @@ test('configuration requires ordered media player ids and preserves explicit lis
   assert.throws(()=>normalizeConfig({entities:ids,theme:'invalid'}));
   assert.throws(()=>normalizeConfig({entities:[],entity:ids[0]}));
   assert.deepEqual(normalizeConfig({entities:[...ids,ids[0]]}).entities,ids);
-  for(const theme of ['vinyl','ambient']) assert.equal(normalizeConfig({entities:ids,theme}).theme,'minimal');
-  assert.equal(normalizeConfig({entity:ids[0]}).theme,'minimal');
+  for(const theme of ['vinyl','ambient']) assert.equal(normalizeConfig({entities:ids,theme}).theme,'vinyl');
+  assert.equal(normalizeConfig({entity:ids[0]}).theme,'vinyl');
 });
 test('playing player wins over an idle earlier entry',()=>{
   assert.equal(selectPlayer(ids,{[ids[0]]:player('idle'),[ids[1]]:player()},ids[0]),ids[1]);
@@ -79,7 +79,12 @@ test('arm progress has no synthetic timeline when duration or position is missin
   }
 });
 
-test('Cassette and Minimal Small are selectable without changing the default or legacy themes',()=>{
-  for(const theme of ['cassette','minimal_small']) assert.equal(normalizeConfig({entity:ids[0],theme}).theme,theme);
-  assert.equal(normalizeConfig({entity:ids[0]}).theme,'minimal');
+test('canonical themes and legacy aliases preserve visual identity without ambiguity',()=>{
+  const pairs={minimal:'vinyl',ambient:'vinyl',classic:'sl1200',cassette:'tape_deck',minimal_small:'compact'};
+  for(const [old,current] of Object.entries(pairs)) {
+    assert.equal(normalizeConfig({entity:ids[0],theme:old}).theme,current);
+    assert.equal(normalizeConfig({entity:ids[0],theme:current}).theme,current);
+  }
+  for(const value of [false,true]) assert.equal(normalizeConfig({entities:ids,artwork_background:value}).artwork_background,value);
+  for(const value of ['false',1,null]) assert.throws(()=>normalizeConfig({entities:ids,artwork_background:value}));
 });

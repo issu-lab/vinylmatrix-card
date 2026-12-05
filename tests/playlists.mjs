@@ -121,7 +121,7 @@ export async function playlistBrowserChecks() {
   assert(JSON.stringify(albumPlays()[0].data)===JSON.stringify({entity_id:entities[1],media_id:albums[0].uri,media_type:'album',enqueue:'replace'}),'exact album and target sent with replace semantics');
   // Editor emits library options; native selector contract is integration-filtered.
   const editor=document.createElement('vinylmatrix-card-editor');editor.hass=card.hass;editor.setConfig({type:'custom:vinylmatrix-card',entities});document.body.append(editor);await editor.updateComplete;
-  assert(JSON.stringify([...editor.shadowRoot.querySelectorAll('#theme option')].map(o=>[o.value,o.textContent]))===JSON.stringify([['minimal','Vinyl'],['minimal_small','Minimal'],['classic','SL1200'],['cassette','Tape Deck']]),'new display names preserve saved theme identifiers');
+  assert(JSON.stringify([...editor.shadowRoot.querySelectorAll('#theme option')].map(o=>[o.value,o.textContent]))===JSON.stringify([['vinyl','Vinyl'],['compact','Compact'],['sl1200','SL1200'],['tape_deck','Tape Deck']]),'editor labels match canonical YAML identifiers');
   let config;editor.addEventListener('config-changed',e=>config=e.detail.config);
   const setting=editor.shadowRoot.querySelector('#show-playlists');setting.value='false';setting.dispatchEvent(new Event('change',{bubbles:true}));await editor.updateComplete;assert(config.show_playlists===false,'editor hides button');
   setting.value='true';setting.dispatchEvent(new Event('change',{bubbles:true}));await editor.updateComplete;

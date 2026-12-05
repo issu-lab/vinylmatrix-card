@@ -207,3 +207,22 @@ tonearm and library tests. This simulates missing CSS capabilities, not the
 Galaxy S8 browser itself; its WebView version and physical validation remain open.
 WebKit regression is wired into the suite but could not run locally because its
 binary is not installed. No live playback or dashboard changes were made.
+
+## Release 1.2.0-beta.3 — 2026-12-05
+
+Theme settings now use canonical YAML values (`vinyl`, `sl1200`, `tape_deck`,
+`compact`). Legacy values are normalized on input and saved canonically after
+an editor change; existing layouts are retained. Internal CSS class names remain
+private and are mapped separately.
+
+Vinyl and Compact use blurred artwork under contrasting light/dark gradient
+overlays; this requires no canvas pixel extraction or cross-origin image reads.
+`artwork_background: false` restores their original CSS. The artwork error path
+removes the colored backdrop until a new image arrives. Vinyl uses a fixed 12 px
+corner radius, including when Home Assistant sets a zero radius globally.
+
+Local checks cover canonical/legacy theme equivalence, editor saves preserving
+other options, both color modes, background toggle, artwork failure/recovery and
+the legacy-layout regression. Chromium and Firefox pass all their browser suites;
+TypeScript, build, unit, branding and distribution checks also pass. CI WebKit
+and physical Galaxy S8 checks are separate release/live verification steps.

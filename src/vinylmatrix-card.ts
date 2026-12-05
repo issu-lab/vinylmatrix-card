@@ -2,7 +2,7 @@ import { LitElement, html, nothing, type PropertyValues } from "lit";
 import { live } from "lit/directives/live.js";
 import { keyed } from "lit/directives/keyed.js";
 import type { Config, NormalizedConfig, HomeAssistant, Player } from "./types.ts";
-import { available, artworkUrl, canSeek, duration, Feature, formatTime, mediaKey, normalizeConfig, number, playbackAction, position, progress, selectPlayer, supports, text } from "./player.ts";
+import { available, artworkUrl, canSeek, duration, Feature, formatTime, mediaKey, normalizeConfig, number, playbackAction, position, progress, selectPlayer, supports, text, themeClass } from "./player.ts";
 import { labels, type Label } from "./i18n.ts";
 import { minimalArm, icon } from "./graphics.ts";
 import { styles } from "./styles.ts";
@@ -59,14 +59,14 @@ export class VinylMatrixCard extends LitElement {
   }
   static getStubConfig(hass: HomeAssistant) {
     const entities=Object.keys(hass.states).filter(id=>id.startsWith("media_player."));
-    return { entities:entities.slice(0,1), theme:"minimal", color_mode:"auto" };
+    return { entities:entities.slice(0,1), theme:"vinyl", color_mode:"auto" };
   }
   setConfig(config: Config) {
     this.config=normalizeConfig(config);
     if (this.gesture) this.gesture={...this.gesture,canceled:true};
     this.error="";
   }
-  getCardSize() { return this.config?.theme === "minimal_small" ? 3 : this.config?.theme === "minimal" ? 8 : 7; }
+  getCardSize() { return this.config?.theme === "compact" ? 3 : this.config?.theme === "vinyl" ? 8 : 7; }
   getGridOptions() { return { columns:12, min_columns:6 }; }
   connectedCallback() {
     super.connectedCallback();
@@ -140,7 +140,7 @@ export class VinylMatrixCard extends LitElement {
   private playlistButton() {
     const t=labels(this.config,this.hass);
     const title=t.library;
-    return html`<button class=${`playlist-toggle ${this.config?.theme === "classic" ? "speed-key" : ""}`} aria-label=${title} title=${title} aria-expanded=${this.playlistOpen} @click=${()=>this.renderRoot.querySelector<VinylMatrixPlaylists>('vinylmatrix-playlists')?.toggle()}>${this.config?.theme === "classic" ? nothing : icon("playlists")}<span>${title}</span></button>`;
+    return html`<button class=${`playlist-toggle ${this.config?.theme === "sl1200" ? "speed-key" : ""}`} aria-label=${title} title=${title} aria-expanded=${this.playlistOpen} @click=${()=>this.renderRoot.querySelector<VinylMatrixPlaylists>('vinylmatrix-playlists')?.toggle()}>${this.config?.theme === "sl1200" ? nothing : icon("playlists")}<span>${title}</span></button>`;
   }
   private slider(kind: Slider, vertical=false) {
     const t=labels(this.config,this.hass), p=this.player;
@@ -170,7 +170,7 @@ export class VinylMatrixCard extends LitElement {
     if (!this.config || !this.hass) return html`<div class="empty">${t.loading}</div>`;
     const p=this.player;
     const playing=p?.state === "playing";
-    const theme=this.config.theme;
+    const theme=themeClass(this.config.theme);
     const compact=theme === "minimal_small";
     const horizontal=theme === "minimal" || compact;
     const popupVolume=theme !== "classic";
@@ -178,6 +178,7 @@ export class VinylMatrixCard extends LitElement {
     const dark=this.config.color_mode === "dark" || (this.config.color_mode === "auto" && (this.hass.themes?.darkMode ?? false));
     const requestedArt=this.art();
     const artUrl=requestedArt && requestedArt !== this.failedArt ? requestedArt : undefined;
+    const artworkBackground=(theme === "minimal" || compact) && this.config.artwork_background !== false && !!artUrl;
     const state=available(p) ? (p.state in t ? t[p.state as Label] : p.state) : t.unavailable;
     const title=available(p) ? text(p.attributes.media_title) || t.idle : t.unavailable;
     const artist=text(p?.attributes.media_artist) || text(p?.attributes.media_album_artist) || t.artist;
@@ -198,7 +199,7 @@ export class VinylMatrixCard extends LitElement {
         ${theme === "minimal" && showPlaylists ? this.playlistButton() : nothing}
       </div>
 `;
-    return html`<ha-card class="card ${theme} ${dark ? "dark" : "light"} ${playing ? "playing" : ""}" style=${`--arm-progress:${progress(p,this.clock) ?? .35};--record-period:${theme === "classic" && this.rpm === 45 ? 12*33/45 : 12}s`} data-player=${this.active ?? ""} aria-label=${`VinylMatrix · ${playerName}`}>
+    return html`<ha-card class="card ${theme} ${artworkBackground ? "artwork-background" : ""} ${dark ? "dark" : "light"} ${playing ? "playing" : ""}" style=${`--arm-progress:${progress(p,this.clock) ?? .35};--record-period:${theme === "classic" && this.rpm === 45 ? 12*33/45 : 12}s`} data-player=${this.active ?? ""} aria-label=${`VinylMatrix · ${playerName}`}>
       ${horizontal && artUrl ? html`<img class="backdrop" src=${artUrl} alt="" referrerpolicy="no-referrer"/>` : nothing}
       ${compact ? html`<div class="small-art" role="img" aria-label=${`${title} · ${state}`}>
         <div class="record"><div class="rotor"><div class="small-label"></div></div><span class="spindle"></span></div>
@@ -233,4 +234,4 @@ if (!customElements.get("vinylmatrix-card")) customElements.define("vinylmatrix-
 const registry=window as Window & { customCards?: Array<{type:string;name:string;description:string;preview:boolean}> };
 registry.customCards ??= [];
 if (!registry.customCards.some(card=>card.type === "vinylmatrix-card")) registry.customCards.push({type:"vinylmatrix-card",name:"VinylMatrix Card",description:"Animated turntable and cassette styles for your music players",preview:true});
-console.info("VinylMatrix Card 1.2.0-beta.2");
+console.info("VinylMatrix Card 1.2.0-beta.3");

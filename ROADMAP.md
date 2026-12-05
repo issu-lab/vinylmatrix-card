@@ -1,5 +1,9 @@
 # VinylMatrix Card roadmap
 
+## Beta.3 live validation
+
+- Test canonical theme names when saving existing cards from the GUI; confirm old YAML layouts stay unchanged. Check Vinyl and Compact artwork backgrounds in light/dark mode, disable/enable the option and try bright, dark and missing covers on the Galaxy S8.
+
 ## Galaxy S8 layout validation
 
 - After an authorized release/install, reload VinylMatrix on the Galaxy S8 and verify Vinyl in portrait and landscape: platter above title/artist, readable seek and transport controls, tonearm visible and parked while idle. Record the Android System WebView/browser version; the actual device cause is not yet confirmed. No dashboard changes are needed.
@@ -22,4 +26,4 @@
 ## Presentation
 
 - At stable publication, publish the prepared magenta banner and footer through the existing README URLs, then verify GitHub/HACS rendering.
-- Upload the updated `assets/vinylmatrix-social-preview.png` in GitHub repository settings under **Social preview**. The newly prepared magenta artwork is local; verify the active preview after uploading it.
+- Upload the updated `assets/vinylmatrix-social-preview.png` in GitHub repository settings under **Social preview**. The magenta artwork is included in beta.3; verify the active preview after uploading it.

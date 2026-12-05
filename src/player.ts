@@ -1,14 +1,21 @@
-import type { Config, NormalizedConfig, Player, Theme } from "./types.ts";
+import type { Config, NormalizedConfig, Player, Theme, LegacyTheme } from "./types.ts";
 
 // Home Assistant MediaPlayerEntityFeature (core/components/media_player/const.py).
 export const Feature = { PAUSE: 1, SEEK: 2, VOLUME_SET: 4, VOLUME_MUTE: 8,
   PREVIOUS_TRACK: 16, NEXT_TRACK: 32, STOP: 4096, PLAY: 16384 } as const;
 
 export function normalizeTheme(theme?: string): Theme {
-  // Retired v0.1.0 styles open Minimal so existing dashboards keep loading.
-  if (!theme || theme === "vinyl" || theme === "ambient") return "minimal";
-  if (theme === "minimal" || theme === "minimal_small" || theme === "classic" || theme === "cassette") return theme;
+  if (!theme || theme === "minimal" || theme === "ambient") return "vinyl";
+  if (theme === "minimal_small") return "compact";
+  if (theme === "classic") return "sl1200";
+  if (theme === "cassette") return "tape_deck";
+  if (["vinyl", "compact", "sl1200", "tape_deck"].includes(theme)) return theme as Theme;
   throw new Error("VinylMatrix: invalid theme.");
+}
+
+// Internal CSS names are private implementation details, never editor values.
+export function themeClass(theme: Theme): LegacyTheme {
+  return ({vinyl:"minimal",compact:"minimal_small",sl1200:"classic",tape_deck:"cassette"} as const)[theme];
 }
 
 export function normalizeConfig(config: Config): NormalizedConfig {
@@ -17,6 +24,7 @@ export function normalizeConfig(config: Config): NormalizedConfig {
     throw new Error("VinylMatrix: configure at least one media_player in entities.");
   }
   const theme=normalizeTheme(config.theme);
+  if (config.artwork_background !== undefined && typeof config.artwork_background !== "boolean") throw new Error("VinylMatrix: artwork_background must be boolean.");
   if (config.color_mode && !["auto", "light", "dark"].includes(config.color_mode)) throw new Error("VinylMatrix: invalid color_mode.");
   if (config.language && !["auto", "en", "it"].includes(config.language)) throw new Error("VinylMatrix: invalid language.");
   if (config.name !== undefined && typeof config.name !== "string") throw new Error("VinylMatrix: name must be text.");

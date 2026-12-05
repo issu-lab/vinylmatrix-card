@@ -1,4 +1,4 @@
-export const themeImageNames = {minimal:'vinyl', classic:'sl1200', cassette:'tape-deck', minimal_small:'minimal'};
+export const themeImageNames = {minimal:'vinyl', classic:'sl1200', cassette:'tape-deck', minimal_small:'compact'};
 
 // Shared browser-side setup for repeatable, equally sized README captures.
 export async function prepareThemeFrame({theme,color}) {

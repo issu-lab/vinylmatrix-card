@@ -1,11 +1,11 @@
-![VinylMatrix Card](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/main/assets/vinylmatrix-banner.png)
+![VinylMatrix Card](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.0-beta.3/assets/vinylmatrix-banner.png)
 
 <div align="center">
 
 [![Status](https://img.shields.io/badge/status-beta-f0ad4e?style=flat-square)](#project-status)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-dashboard-41BDF5?style=flat-square&logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
-[![Marketplace / HACS](https://img.shields.io/badge/Marketplace%20%2F%20HACS-custom_repository-C346F4?style=flat-square)](#installation)
-[![License](https://img.shields.io/badge/license-MIT-C346F4?style=flat-square)](LICENSE)
+[![Marketplace / HACS](https://img.shields.io/badge/Marketplace%20%2F%20HACS-custom_repository-F800FF?style=flat-square)](#installation)
+[![License](https://img.shields.io/badge/license-MIT-F800FF?style=flat-square)](LICENSE)
 
 **A turntable and cassette music card for Home Assistant.**
 
@@ -17,7 +17,7 @@ VinylMatrix brings album artwork and animated turntable or cassette mechanisms t
 
 ## Project Status
 
-**Beta 1.2.0-beta.2:** the library panel now has Playlist, Album, Artist and Track tabs, shared search, a library/all-services scope and artist → album → track navigation. The stable release referenced below remains unchanged.
+**Beta 1.2.0-beta.3:** adds canonical theme names, artwork backgrounds for Vinyl/Compact, rounded Vinyl corners and a legacy-WebView layout fallback. The library panel now has Playlist, Album, Artist and Track tabs, shared search, a library/all-services scope and artist → album → track navigation. The stable release referenced below remains unchanged.
 
 | Field | Current state |
 |---|---|
@@ -26,7 +26,7 @@ VinylMatrix brings album artwork and animated turntable or cassette mechanisms t
 | **Recommended for everyday use** | Use stable 1.1.3; this beta is for testing |
 | **Setup difficulty** | 🟡 Intermediate — custom repository |
 | **Documentation** | ✅ Installation, configuration and development |
-| **Current version** | `1.2.0-beta.2` — beta ([pre-release](https://github.com/issu-lab/vinylmatrix-card/releases/tag/v1.2.0-beta.2)) |
+| **Current version** | `1.2.0-beta.3` — beta ([pre-release](https://github.com/issu-lab/vinylmatrix-card/releases/tag/v1.2.0-beta.3)) |
 | **Stable release** | `1.1.3` — unchanged |
 | **Validation** | Automated logic, packaging and browser checks; see [development](docs/development.md#release-113) for release evidence. The maintainer reports playlist playback works; targeted player edge cases and Marketplace installation/migration on 2026.11 remain to be verified. |
 | **Distribution** | Custom repository: Marketplace on Home Assistant 2026.11+, HACS on earlier versions; not in the shared default catalog |
@@ -66,11 +66,11 @@ The playing player takes priority. If several players are playing, VinylMatrix k
 
 When nobody is playing, the last available player remains visible so its artwork and resume control stay accessible. If that player becomes unavailable, the card falls back to the first available configured entry. If all are unavailable, it shows an unavailable state.
 
-The record rotates only during `playing`. Vinyl, Minimal and SL1200 at its default 33 setting share a relaxed 12-second revolution. In both Vinyl and SL1200, the arm gradually moves from the outer grooves toward the label as the track advances, stopping short of the artwork. It follows position updates after seeking and the selected player when playback changes devices. Radio streams or tracks without a usable duration/position keep a fixed playing position.
+The record rotates only during `playing`. Vinyl, Compact and SL1200 at its default 33 setting share a relaxed 12-second revolution. In both Vinyl and SL1200, the arm gradually moves from the outer grooves toward the label as the track advances, stopping short of the artwork. It follows position updates after seeking and the selected player when playback changes devices. Radio streams or tracks without a usable duration/position keep a fixed playing position.
 
 The arm returns to its support during pause, idle, buffering or unavailability. Reduced motion disables spinning and makes the arm change position without animation.
 
-Minimal keeps a stationary square sleeve on the left, with part of the spinning vinyl visible behind it. Track information, progress and essential controls sit on the right; volume expands below. It supports the same light, dark and automatic color modes.
+Compact keeps a stationary square sleeve on the left, with part of the spinning vinyl visible behind it. Track information, progress and essential controls sit on the right; volume expands below. It supports the same light, dark and automatic color modes.
 
 In Tape Deck, both reels rotate while playing and the playback heads rise to the tape. Pause, stop, buffering and unavailable states stop the reels and lower the heads. Reduced motion disables reel rotation and makes the heads move instantly. The four rectangular buttons control previous track, play/pause (or stop when supported instead), next track and volume.
 
@@ -80,31 +80,33 @@ Selection itself sends no commands. Playback controls target the displayed entit
 
 ## Interface
 
-**Theme names in 1.1.1:** the editor uses the names below. Saved YAML identifiers stay unchanged to avoid switching existing dashboards to a different layout.
+**Theme names match YAML:** new configurations use the values below. Legacy names remain accepted and retain the same layout. Editing any setting in the GUI saves the corresponding canonical name; simply opening the editor does not rewrite your configuration.
 
-| New display name | Previous name | YAML `theme` value |
+| Editor | YAML `theme` | Accepted legacy value |
 |---|---|---|
-| Vinyl | Minimal | `minimal` |
-| SL1200 | Classic | `classic` |
-| Tape Deck | Cassette | `cassette` |
-| Minimal | Minimal Small | `minimal_small` |
+| Vinyl | `vinyl` | `minimal` (also `ambient`) |
+| SL1200 | `sl1200` | `classic` |
+| Tape Deck | `tape_deck` | `cassette` |
+| Compact | `compact` | `minimal_small` |
 
-The eight previews below show version 1.1.1, with the Playlist button visible in every theme and color variant. Each 640 × 640 screenshot shows the actual card with sample artwork and simulated Music Assistant; its original proportions are preserved.
+Vinyl has subtly rounded 12 px corners. Vinyl and Compact use a blurred, artwork-colored gradient by default, with neutral light/dark overlays for readable controls. Disable **Background from album artwork** in the editor, or set `artwork_background: false`, to restore their original background. Missing or failed artwork also uses the original background. SL1200 and Tape Deck are unaffected.
+
+The eight previews below show this beta with the Library button. Each 640 × 640 screenshot shows the actual card with sample artwork and simulated Music Assistant, preserving its original proportions.
 
 | Light | Dark |
 |---|---|
-| **Vinyl · default**<br>![Vinyl in light mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.1.2/assets/vinyl-light.png) | **Vinyl · default**<br>![Vinyl in dark mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.1.2/assets/vinyl-dark.png) |
-| **SL1200**<br>![SL1200 in light mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.1.2/assets/sl1200-light.png) | **SL1200**<br>![SL1200 in dark mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.1.2/assets/sl1200-dark.png) |
-| **Tape Deck**<br>![Tape Deck in light mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.1.2/assets/tape-deck-light.png) | **Tape Deck**<br>![Tape Deck in dark mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.1.2/assets/tape-deck-dark.png) |
-| **Minimal**<br>![Minimal in light mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.1.2/assets/minimal-light.png) | **Minimal**<br>![Minimal in dark mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.1.2/assets/minimal-dark.png) |
+| **Vinyl · default**<br>![Vinyl in light mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.0-beta.3/assets/vinyl-light.png) | **Vinyl · default**<br>![Vinyl in dark mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.0-beta.3/assets/vinyl-dark.png) |
+| **SL1200**<br>![SL1200 in light mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.0-beta.3/assets/sl1200-light.png) | **SL1200**<br>![SL1200 in dark mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.0-beta.3/assets/sl1200-dark.png) |
+| **Tape Deck**<br>![Tape Deck in light mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.0-beta.3/assets/tape-deck-light.png) | **Tape Deck**<br>![Tape Deck in dark mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.0-beta.3/assets/tape-deck-dark.png) |
+| **Compact**<br>![Compact in light mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.0-beta.3/assets/compact-light.png) | **Compact**<br>![Compact in dark mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.0-beta.3/assets/compact-dark.png) |
 
-**Vinyl** puts the record and artwork first. **Minimal** is a compact horizontal sleeve-and-record layout. **SL1200** adds a turntable base, S arm and physical controls. **Tape Deck** exposes the tape mechanism, with champagne-gold iSSU reels and four rectangular keys.
+**Vinyl** puts the record and artwork first. **Compact** is a compact horizontal sleeve-and-record layout. **SL1200** adds a turntable base, S arm and physical controls. **Tape Deck** exposes the tape mechanism, with champagne-gold iSSU reels and four rectangular keys.
 
 ---
 
 ## Installation
 
-The buttons below open VinylMatrix Card in your Home Assistant instance. The stable release remains **1.1.3**. To test the new library panel, enable beta versions for this repository in HACS and select **1.2.0-beta.2**, then reload the browser to load the updated module.
+The buttons below open VinylMatrix Card in your Home Assistant instance. The stable release remains **1.1.3**. To test the new library panel, enable beta versions for this repository in HACS and select **1.2.0-beta.3**, then reload the browser to load the updated module.
 
 ### Marketplace — Home Assistant 2026.11 and later
 
@@ -159,7 +161,7 @@ type: custom:vinylmatrix-card
 entities:
   - media_player.living_room
   - media_player.office
-theme: minimal
+theme: vinyl
 color_mode: auto
 language: auto
 ```
@@ -169,7 +171,8 @@ language: auto
 | `entities` | Required unless `entity` is used | Ordered list of media player entity IDs. |
 | `entity` | — | Single-player shorthand. `entities` takes precedence if both are present. |
 | `name` | Player's friendly name | Optional player label; the track title stays separate. |
-| `theme` | `minimal` | `minimal`, `minimal_small`, `classic` or `cassette`. |
+| `theme` | `vinyl` | `vinyl`, `compact`, `sl1200` or `tape_deck`; legacy values are mapped as above. |
+| `artwork_background` | `true` | Artwork-colored, blurred background on Vinyl and Compact only. `false` restores their original background. |
 | `show_playlists` | `true` | Show the library button when the Music Assistant integration is available. |
 | `playlist_entity` | Automatic | Optional preferred Music Assistant player for library playback. |
 | `library_type` | `playlists` | Optional initial tab: `playlists`, `albums`, `artists` or `tracks`. The panel always exposes all four tabs; existing beta configurations remain valid. |
@@ -178,7 +181,7 @@ language: auto
 
 In the visual editor, search for a media player by friendly name or entity ID. Only `media_player` entities are offered; players already selected in another row are excluded. The row order defines startup priority.
 
-Choose a style in the visual editor, or set `theme: cassette` / `theme: minimal_small` in YAML. Vinyl remains the default for existing and new configurations.
+Choose a style in the visual editor, or set `theme: tape_deck` / `theme: compact` in YAML. Vinyl remains the default for existing and new configurations.
 
 SL1200’s 33/45 buttons change the record animation speed only: 33 uses 12 seconds per revolution and 45 uses 8.8 seconds. These are decorative speeds. They do not change the playback speed of your audio.
 
@@ -186,11 +189,11 @@ Configurations saved with the retired `vinyl` or `ambient` style open Vinyl auto
 
 ### Music Assistant library
 
-![Music Assistant library tabs in dark mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.0-beta.2/assets/library-tabs-dark.png)
+![Music Assistant library tabs in dark mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.0-beta.3/assets/library-tabs-dark.png)
 
 Actual beta card with simulated music data, shown in Italian. The same panel follows each theme’s light/dark colors.
 
-**Playlist controls in 1.1.1:** Vinyl places the icon-only Playlist button in the free lower-left control slot, restoring the full progress bar. SL1200 uses a text-only Playlist key inside the deck, at the lower-right corner beneath a shortened, aligned volume slider, with the same dark rectangular finish as the 33/45 keys. Tape Deck places five matching keys in the order Playlist, Previous, Play/Pause, Next, Volume, with Play/Pause centered. The compact Minimal uses the same five-control order, with an icon-only Playlist button beside Previous, centered Play/Pause and a full progress bar. Without Music Assistant or with playlists disabled, the original controls remain. A closed playlist panel uses no extra row.
+**Playlist controls in 1.1.1:** Vinyl places the icon-only Playlist button in the free lower-left control slot, restoring the full progress bar. SL1200 uses a text-only Playlist key inside the deck, at the lower-right corner beneath a shortened, aligned volume slider, with the same dark rectangular finish as the 33/45 keys. Tape Deck places five matching keys in the order Playlist, Previous, Play/Pause, Next, Volume, with Play/Pause centered. Compact uses the same five-control order, with an icon-only Playlist button beside Previous, centered Play/Pause and a full progress bar. Without Music Assistant or with playlists disabled, the original controls remain. A closed playlist panel uses no extra row.
 
 With the official Music Assistant integration installed, the existing button opens **Library** in every theme. Select **Playlists**, **Albums**, **Artists** or **Tracks** directly in the panel. It opens on Playlists by default and remembers the last tab while that card instance remains mounted (until reload/recreation). Existing `library_type` values set only its initial tab. Search text stays in place when switching tabs. The card uses your existing Home Assistant connection; no server URL, token, helper, script or additional custom card is needed.
 
@@ -202,7 +205,7 @@ Choose a preferred player in the visual editor or set `playlist_entity`. It can 
 type: custom:vinylmatrix-card
 entities:
   - media_player.music_assistant_living_room
-theme: minimal_small
+theme: compact
 show_playlists: true
 library_type: albums
 playlist_entity: media_player.music_assistant_living_room
@@ -223,7 +226,7 @@ entity: media_player.living_room
 
 ## Known Limitations
 
-- The next update includes a local, tested layout fallback for WebViews without CSS container units. It reserves space for the Vinyl platter and scales all themes from the card width. The reported Galaxy S8 overlap was reproduced by rejecting container-unit declarations; validation on that phone is still pending. This fix is not included in the published beta.2 yet.
+- This beta includes a tested layout fallback for WebViews without CSS container units. It reserves space for the Vinyl platter and scales all themes from the card width. The reported Galaxy S8 overlap was reproduced by rejecting container-unit declarations; validation on that phone is still pending.
 
 - The stable designation is based on regular Home Assistant use and automated regression tests. Compatibility with every media player integration or Home Assistant version is not guaranteed.
 - Browser scenarios run in Chromium, with additional Vinyl layout checks in WebKit and shared tonearm/Tape Deck geometry, playback and motion checks in both engines. There is no exhaustive compatibility matrix covering physical devices and Home Assistant versions.

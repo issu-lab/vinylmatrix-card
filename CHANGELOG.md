@@ -1,11 +1,15 @@
 # Changelog
 
-## Unreleased
+## 1.2.0-beta.3 — 2026-12-05
+
+- Align editor and YAML names: Vinyl (`vinyl`), SL1200 (`sl1200`), Tape Deck (`tape_deck`), Compact (`compact`). Accept all legacy values without changing layout and emit canonical names after GUI edits.
+- Add subtle 12 px corners to Vinyl and an optional artwork-colored blurred gradient to Vinyl and Compact, on by default. `artwork_background: false` restores the previous background; failed/missing artwork falls back automatically.
+- Refresh the eight equal-size README previews and rename Compact image assets. Verify theme migration, preserved options, background toggle and artwork failure/recovery in Chromium and Firefox.
 
 - Reproduce the Vinyl platter overlapping metadata when container-unit declarations are rejected. Add a feature-detected, card-width fallback for all theme dimensions and responsive breakpoints, with resize/reconnect cleanup; native supporting browsers keep their existing CSS.
 - Verify 32 native/fallback layouts and resize/visibility/reconnect in Chromium and Firefox, plus the existing player, library and theme regressions. Real Galaxy S8 validation and WebKit remain pending.
 
-- Complete the approved magenta branding migration in the embedded iSSU wordmark of the banner and social preview. Preserve canonical dimensions and layout; prepare assets locally for the stable release.
+- Complete the approved magenta branding migration in the embedded iSSU wordmark of the banner and social preview. Preserve canonical dimensions and layout; include the approved banner in this beta README.
 
 ## 1.2.0-beta.2 — 2026-12-04
 

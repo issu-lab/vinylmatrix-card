@@ -14,7 +14,8 @@ export interface HomeAssistant {
   hassUrl?: (path?: string) => string;
   callService(domain: string, service: string, data: Record<string, unknown>): Promise<unknown>;
 }
-export type Theme = "minimal" | "minimal_small" | "classic" | "cassette";
+export type Theme = "vinyl" | "compact" | "sl1200" | "tape_deck";
+export type LegacyTheme = "minimal" | "minimal_small" | "classic" | "cassette";
 export type LibraryType = "playlists" | "albums" | "artists" | "tracks";
 export interface Config {
   type: string;
@@ -24,7 +25,8 @@ export interface Config {
   show_playlists?: boolean;
   playlist_entity?: string;
   library_type?: LibraryType;
-  theme?: Theme;
+  theme?: Theme | LegacyTheme | "ambient";
+  artwork_background?: boolean;
   color_mode?: "auto" | "light" | "dark";
   language?: "auto" | "en" | "it";
 }

@@ -1,3 +1,4 @@
+import {themeOptionsChecks} from './theme-options.mjs';
 import {legacyLayoutChecks} from './legacy-layout.mjs';
 import { checkPlaylists } from './playlists.mjs';
 import { checkMinimalSmall } from './minimal-small.mjs';
@@ -14,6 +15,9 @@ try {
   await page.goto(process.env.PREVIEW_URL ?? 'http://127.0.0.1:5177');
   const minimal=page.locator('vinylmatrix-card').first();
   await minimal.locator('.card').waitFor();
+  console.log(await page.evaluate(themeOptionsChecks));
+  await page.reload();
+  await page.waitForFunction(()=>!!window.preview);
   console.log(await page.evaluate(legacyLayoutChecks));
   await page.reload();
   await minimal.locator('.card').waitFor();
