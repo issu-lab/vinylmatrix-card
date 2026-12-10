@@ -10,9 +10,9 @@ The repository banner follows the shared iSSU Open Homelab geometry:
 - Three functional icons centered at x=4200/4480/4760, y=590, radius=70.
 - The project mark, MATRIX lettering and lower-right quarter-circle arcs use the approved shared magenta `#F800FF`.
 
-`issu-wordmark-base.png` preserves the original crop from the approved ESPHome Update banner source. The builder regenerates `issu-wordmark.png` with the shared profile generator’s accent migration to `#F800FF`, preserving the crop, neutral lettering and antialiasing. The shared footer in `assets/issu-open-homelab-badge.png` uses the approved magenta version of the shared badge. The footer is copied unchanged; the wordmark is not redrawn.
+`issu-wordmark-base.png` preserves the original crop from the approved ESPHome Update banner source. The builder embeds a recolored copy of that crop with the shared profile generator’s accent migration to `#F800FF`, preserving the crop, neutral lettering and antialiasing. The shared footer in `assets/issu-open-homelab-badge.png` uses the approved magenta version of the shared badge. The footer is copied unchanged; the wordmark is not redrawn.
 
-`vinylmatrix-banner.svg` and `vinylmatrix-social-preview.svg` keep editable text and embedded brand imagery. Generated PNGs live in `assets/`. The social preview is 1280 × 640 and must be configured in GitHub repository settings after publication; adding the file alone does not activate it.
+`vinylmatrix-banner.svg` and `vinylmatrix-social-preview.svg` keep editable text and embedded brand imagery. Reviewed PNGs live in `assets/`; drafts are written to the ignored workspace. The social preview is 1280 × 640 and must be configured in GitHub repository settings after publication; adding the file alone does not activate it.
 
 ## Regeneration
 
@@ -34,3 +34,7 @@ node source/build-assets.cjs
 The helper instantiates the exact variable-font weights and outlines glyphs before rasterization. The editable SVGs retain text, while exported PNG typography does not depend on system fallback fonts. Geometry and branding checks run in `tests/branding.test.mjs`.
 
 The footer uses the public repository's absolute raw URL for HACS compatibility. Verify that URL after publishing and inspect the footer on GitHub and HACS; local asset checks alone do not prove remote rendering.
+
+Graphic drafts are generated under ignored `source/local-branding/generated/`;
+promote reviewed SVGs/PNGs explicitly. The historic wordmark crop and banner
+geometry are preserved, with the approved `#F800FF` accent.

@@ -52,6 +52,17 @@ Build from this project directory as the repository root. The validation workflo
 
 For stable releases, retain the documented real-world validation basis and verify any behavior changes against it. For every release, review screenshots and configuration examples, verify the README on GitHub and Marketplace/HACS, and configure the repository social preview using `assets/vinylmatrix-social-preview.png`.
 
+## Release 1.2.0
+
+Prepared from beta.3, retaining its tested feature set and legacy configuration
+aliases, with the approved magenta presentation and one Marketplace button.
+Local checks passed: 35 unit/branding/distribution tests, TypeScript, reproducible
+build and full Chromium scenarios, including library tabs, theme options and
+32 native/fallback layouts. WebKit could not launch locally because
+`libxslt.so.1` is absent; remote CI is the release gate for that engine. Actual
+Galaxy S8, non-admin/grouped playback and Marketplace migration checks remain
+separate in the roadmap.
+
 ## Release 1.1.3
 
 Published as a stable release from `fae3375faa74e887d8feed0ff665826b9708c1fe` after [validation run 40226382968](https://github.com/issu-lab/vinylmatrix-card/actions/runs/40226382968) passed Chromium, WebKit, HACS and all build/logic/documentation checks. The downloaded 99,801-byte module matches the tested bundle (SHA-256 `cbe4ff2a11e3c0a2d5fd5afaa4ff1b799df7e3a05a8acab2fc3f96d61a55dcd6`).

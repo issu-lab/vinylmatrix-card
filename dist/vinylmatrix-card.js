@@ -1884,7 +1884,7 @@ customElements.get("vinylmatrix-card") || customElements.define("vinylmatrix-car
 const bt = window;
 bt.customCards ??= [];
 bt.customCards.some((i) => i.type === "vinylmatrix-card") || bt.customCards.push({ type: "vinylmatrix-card", name: "VinylMatrix Card", description: "Animated turntable and cassette styles for your music players", preview: !0 });
-console.info("VinylMatrix Card 1.2.0-beta.3");
+console.info("VinylMatrix Card 1.2.0");
 export {
   ft as VinylMatrixCard
 };

@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url));
 const readme=read('README.md').toString();
 test('README uses banner first, status and shared public structure without duplicate H1',()=>{
-  assert.ok(readme.startsWith('![VinylMatrix Card](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.0-beta.3/assets/vinylmatrix-banner.png)'));
+  assert.ok(readme.startsWith('![VinylMatrix Card](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.0/assets/vinylmatrix-banner.png)'));
   assert.equal(/^# /m.test(readme),false);
   const titles=['Project Status','Why It Exists','Features','How It Works','Interface','Installation','Configuration','Known Limitations','Documentation','License'];
   const positions=titles.map(title=>readme.indexOf('## '+title));
@@ -39,11 +39,12 @@ test('banner and social preview use canonical dimensions and geometry',()=>{
 });
 
 test('installation links support Marketplace and legacy HACS without implying catalog inclusion',()=>{
-  for (const route of ['marketplace_repository','hacs_repository']) {
+  for (const route of ['marketplace_repository']) {
     const badge=`https://my.home-assistant.io/badges/${route}.svg`;
     const target=`https://my.home-assistant.io/redirect/${route}/?owner=issu-lab&repository=vinylmatrix-card&category=plugin`;
     assert.ok(readme.includes(`](${badge})](${target})`));
   }
+  assert.equal(readme.includes('https://my.home-assistant.io/badges/hacs_repository.svg'),false);
   assert.ok(readme.includes('/local/community/vinylmatrix-card/vinylmatrix-card.js'));
   assert.ok(readme.includes('installation on 2026.11 has not yet been tested'));
   assert.ok(readme.includes('/hacsfiles/vinylmatrix-card/vinylmatrix-card.js'));
@@ -55,7 +56,7 @@ test('README gallery uses eight equally sized theme previews without legacy coll
     const file=`assets/${theme}-${color}.png`,png=read(file);
     assert.equal(png.readUInt32BE(16),640,file);
     assert.equal(png.readUInt32BE(20),640,file);
-    assert.equal(readme.split(`](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.0-beta.3/${file})`).length-1,1,file);
+    assert.equal(readme.split(`](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.0/${file})`).length-1,1,file);
   }
   assert.ok(readme.includes('| Light | Dark |'));
   assert.equal(/!\[[^\]]*\]\((?:\.\/)?assets\//.test(readme),false,'README images must use direct URLs');
