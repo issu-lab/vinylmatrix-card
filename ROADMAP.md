@@ -22,11 +22,7 @@
 - Validate the playlist picker in a live Home Assistant dashboard: non-admin permissions, native preferred-player selector, real playlist playback/queue replacement and grouped-player behavior. The maintainer reports the installed 1.1.0 works. Live library reads are independently verified; grouped-player and non-admin edge cases still need targeted validation.
 - Validate installation/update, single resource registration, the visual editor and README rendering on Home Assistant 2026.11 Marketplace, including custom-repository and migrated HACS paths.
 
-## Release validation
-
-- Complete remote CI, including WebKit, before creating the stable release.
-
 ## Presentation
 
-- Verify the updated banner and Marketplace presentation after stable publication.
+- Verify the updated presentation in the Home Assistant Marketplace viewer. Public README image downloads match local files; the actual viewer remains to be checked.
 - Upload the updated `assets/vinylmatrix-social-preview.png` in GitHub repository settings under **Social preview**. The magenta artwork is included in beta.3; verify the active preview after uploading it.

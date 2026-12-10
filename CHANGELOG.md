@@ -5,7 +5,7 @@
 - Promote the consolidated beta features to stable: four library tabs, scoped search, artist/album/track navigation, canonical theme aliases, artwork backgrounds and legacy-WebView fallback.
 - Preserve the approved left-hand iSSU banner composition with magenta accents; refresh social artwork and keep one Marketplace installation button.
 - Correct the approved footer checksum; preserve old YAML aliases and card controls.
-- Local unit, branding, distribution, TypeScript, reproducible build and full Chromium checks passed. WebKit could not launch locally because libxslt.so.1 is absent; remote CI must pass before publishing the release asset. Live-device follow-ups remain in ROADMAP.md.
+- Local unit, branding, distribution, TypeScript, reproducible build and Chromium checks passed. GitHub CI 48559270256 passed Chromium, WebKit and HACS on release commit 37101a4. Published stable v1.2.0; the downloaded 112,373-byte module matches the tested bundle (SHA-256 `6ecabcf124d4ca16a6603e6dc7cb58ce75075dd1dad459144fb7811be73942c0`). Live-device follow-ups remain in ROADMAP.md.
 
 ## 1.2.0-beta.3 — 2026-12-05
 

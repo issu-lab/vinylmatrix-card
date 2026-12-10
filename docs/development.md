@@ -59,7 +59,11 @@ aliases, with the approved magenta presentation and one Marketplace button.
 Local checks passed: 35 unit/branding/distribution tests, TypeScript, reproducible
 build and full Chromium scenarios, including library tabs, theme options and
 32 native/fallback layouts. WebKit could not launch locally because
-`libxslt.so.1` is absent; remote CI is the release gate for that engine. Actual
+`libxslt.so.1` is absent. [CI 48559270256](https://github.com/issu-lab/vinylmatrix-card/actions/runs/48559270256)
+subsequently passed Chromium, WebKit and HACS on release commit `37101a4`.
+Stable [v1.2.0](https://github.com/issu-lab/vinylmatrix-card/releases/tag/v1.2.0)
+is published with a 112,373-byte module; the downloaded file matches the local
+build (SHA-256 `6ecabcf124d4ca16a6603e6dc7cb58ce75075dd1dad459144fb7811be73942c0`). Actual
 Galaxy S8, non-admin/grouped playback and Marketplace migration checks remain
 separate in the roadmap.
 
