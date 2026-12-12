@@ -1,4 +1,8 @@
-![VinylMatrix Card](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.0/assets/vinylmatrix-banner.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/main/assets/vinylmatrix-banner-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/main/assets/vinylmatrix-banner-light.png">
+  <img src="https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/main/assets/vinylmatrix-banner-light.png" alt="VinylMatrix Card" width="100%">
+</picture>
 
 <div align="center">
 

@@ -5,7 +5,10 @@ import {createHash} from 'node:crypto';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url));
 const readme=read('README.md').toString();
 test('README uses banner first, status and shared public structure without duplicate H1',()=>{
-  assert.ok(readme.startsWith('![VinylMatrix Card](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.0/assets/vinylmatrix-banner.png)'));
+  assert.ok(readme.startsWith('<picture>'));
+  const base='https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/main/assets/vinylmatrix-banner';
+  assert.ok(readme.includes(`media="(prefers-color-scheme: dark)" srcset="${base}-dark.png"`));
+  assert.ok(readme.includes(`<img src="${base}-light.png"`));
   assert.equal(/^# /m.test(readme),false);
   const titles=['Project Status','Why It Exists','Features','How It Works','Interface','Installation','Configuration','Known Limitations','Documentation','License'];
   const positions=titles.map(title=>readme.indexOf('## '+title));
@@ -20,7 +23,7 @@ test('footer has exact HACS-safe raw URL, destination and width',()=>{
   assert.ok(readme.trimEnd().endsWith('</div>'));
 });
 test('footer bytes match the approved shared magenta badge',()=>{
-  assert.equal(createHash('sha256').update(read('assets/issu-open-homelab-badge.png')).digest('hex'),'c895611357eedf31445e6bd6050982914d9a0b1302e64ed459682d4ef91c892d');
+  assert.equal(createHash('sha256').update(read('assets/issu-open-homelab-badge.png')).digest('hex'),'7a6d2a978911eaf8f3928a837b888f2d193144a7953bd4d33c65c3f2e2d3b88d');
 });
 test('banner and social preview use canonical dimensions and geometry',()=>{
   for(const [file,w,h] of [['vinylmatrix-banner',5120,1280],['vinylmatrix-social-preview',1280,640]]) {
@@ -28,6 +31,10 @@ test('banner and social preview use canonical dimensions and geometry',()=>{
     const source=read('source/'+file+'.svg').toString();
     assert.match(source,/stroke="#F800FF"/);
     assert.match(source,/<tspan[^>]*fill="#F800FF">MATRIX<\/tspan>/);
+  }
+  for (const mode of ['light','dark']) {
+    const png=read(`assets/vinylmatrix-banner-${mode}.png`);
+    assert.equal(png.readUInt32BE(16),5120);assert.equal(png.readUInt32BE(20),1280);assert.equal(png[25],6);
   }
   const svg=read('source/vinylmatrix-banner.svg').toString();
   assert.match(svg,/x="1650" y="685" font-family="Exo2" font-size="250" font-weight="700"/);
