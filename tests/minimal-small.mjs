@@ -19,12 +19,20 @@ export async function minimalSmallChecks() {
     const bounds=find('.card').getBoundingClientRect(),sleeve=find('.sleeve').getBoundingClientRect(),record=find('.record').getBoundingClientRect(),footer=find('.small-footer').getBoundingClientRect();
     assert(bounds.height>100 && bounds.height<360,`${width}/${color} compact height`);
     assert(sleeve.left<record.left && sleeve.right<record.right && record.right<footer.left,`${width}/${color} sleeve and exposed record left of controls`);
+    assert(record.right-sleeve.right>record.width*.35,'more than 35% of the record diameter is exposed');
+    assert(record.left+record.width*.7>sleeve.right,'label edge clears sleeve');
+    assert(getComputedStyle(find('.rotor')).backgroundImage.includes('repeating-conic-gradient'),'rotating highlights');
     assert(Math.abs(sleeve.width-sleeve.height)<1,`${width}/${color} square cover`);
     assert(getComputedStyle(find('.sleeve')).animationName==='none','stationary sleeve');
     for(const selector of ['.small-art','.small-footer','.horizontal','.transport',...Array.from({length:4},(_,i)=>`.transport button:nth-child(${i+1})`)]) {
       const b=find(selector).getBoundingClientRect();assert(b.left>=bounds.left && b.right<=bounds.right+1 && b.top>=bounds.top && b.bottom<=bounds.bottom+1,`${width}/${color} contained ${selector}`);
     }
   }
+  sample.style.width='240px';
+  card.setConfig({entities,theme:'compact',language:'it'});await state('idle');
+  assert(find('.title').scrollWidth<=find('.title').clientWidth,'Italian idle message fits at 240px');
+  assert(find('.sleeve .idle-label img') && !find('.backdrop'),'idle sleeve replaces stale artwork');
+  card.setConfig({entities,theme:'compact',color_mode:'dark'});
   sample.style.width='480px';await state('playing');
   // Sample the actual CSS animation at known times, as for the cassette reels.
   // Headless WebKit need not composite two different frames within a short timer.

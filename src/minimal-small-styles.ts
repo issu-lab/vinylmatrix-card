@@ -15,12 +15,18 @@ export const minimalSmallStyles = css`
   }
   .minimal_small .backdrop { opacity:.16; filter:blur(20px) saturate(.08); }
   .small-art { position:relative; min-width:0; width:100%; aspect-ratio:1.25; }
-  .minimal_small .record { width:76%; left:24%; top:2.5%; background:#0c0c0c; box-shadow:0 2px 5px #0005; }
+  .minimal_small .record { width:76%; left:24%; left:calc(24% + min(5%,10px)); top:2.5%; background:#0c0c0c; box-shadow:0 2px 6px #0006; }
   .minimal_small .record::after { display:none; }
   .minimal_small .rotor {
-    background:repeating-radial-gradient(circle,transparent 0 2px,#ffffff0b 2.3px 2.7px),conic-gradient(from -20deg,#090909,#343434 8%,#101010 19%,#080808 34%,#292929 51%,#101010 64%,#080808 80%,#090909);
+    background:
+      repeating-radial-gradient(circle,#fff0 0 1.5px,#ffffff17 1.7px 2px,#0004 2.2px 2.6px),
+      repeating-conic-gradient(from 64deg,#0b0b0c 0deg,#222326 12deg,#858582 24deg,#484849 29deg,
+        #191a1c 42deg,#09090a 72deg,#222326 98deg,#47484a 104deg,#161719 119deg,#0b0b0c 180deg);
+    box-shadow:inset 0 0 0 1.4px #060607,inset 0 0 0 2px #ffffff38;
   }
-  .small-label { position:absolute; inset:34%; border-radius:50%; background:#b4ac9c; box-shadow:0 0 0 2px #080808; }
+  .small-label { position:absolute; inset:30%; border-radius:50%;
+    background:conic-gradient(#e9dec6 0 31%,#665745 31% 35%,#e9dec6 35% 77%,#665745 77% 81%,#e9dec6 81%);
+    box-shadow:0 0 0 2px #080808,0 0 0 3px #ffffff21; }
   .minimal_small .spindle { width:4px; height:4px; }
   .sleeve { position:absolute; z-index:4; left:0; top:2.5%; width:76%; aspect-ratio:1; overflow:hidden; border-radius:4px;
     background:linear-gradient(145deg,#8d928b,#343d3a); box-shadow:2px 2px 7px #0006,inset 0 0 0 1px #ffffff18; }
@@ -46,6 +52,8 @@ export const minimalSmallStyles = css`
   .minimal_small .volume-popover .horizontal { margin:0; }
   @container(max-width:300px) {
     .card.minimal_small { padding:10px; column-gap:10px; grid-template-columns:minmax(0,31%) minmax(0,1fr); }
+    .minimal_small.idle .title { white-space:normal; min-height:2.6em; }
+    .minimal_small.idle .artist { display:none; }
     .minimal_small .player { font-size:9px; }
     .minimal_small .transport button { padding:4px; }
   }

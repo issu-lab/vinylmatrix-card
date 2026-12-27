@@ -77,7 +77,7 @@ The record rotates only during `playing`. Vinyl, Compact and SL1200 at its defau
 
 The arm returns to its support during pause, idle, buffering or unavailability. Reduced motion disables spinning and makes the arm change position without animation.
 
-Compact keeps a stationary square sleeve on the left, with part of the spinning vinyl visible behind it. Track information, progress and essential controls sit on the right; volume expands below. It supports the same light, dark and automatic color modes.
+Compact keeps a stationary square sleeve on the left, with a strip of spinning vinyl visible behind it. Reflections along the grooves and two sepia marks on the label make the rotation easier to see. Track information, progress and essential controls sit on the right; volume expands below. It supports the same light, dark and automatic color modes.
 
 In Tape Deck, both reels rotate while playing and the playback heads rise to the tape. Pause, stop, buffering and unavailable states stop the reels and lower the heads. Reduced motion disables reel rotation and makes the heads move instantly. The four rectangular buttons control previous track, play/pause (or stop when supported instead), next track and volume.
 
@@ -231,7 +231,7 @@ entity: media_player.living_room
 - Browser scenarios run in Chromium, with additional Vinyl layout checks in WebKit and shared tonearm/Tape Deck geometry, playback and motion checks in both engines. There is no exhaustive compatibility matrix covering physical devices and Home Assistant versions.
 - Available controls depend on the features reported by the selected player. Unsupported controls are disabled.
 - Live streams without a finite duration cannot seek. Missing duration or position is displayed as `—:—`.
-- Vinyl and SL1200 show an ivory label with a sepia iSSU logo when idle, off, on without playback or in standby. Pausing keeps the current artwork.
+- When playback stops or the player enters standby, the sepia iSSU logo appears on an ivory record label in Vinyl and SL1200 and on a square sleeve in Compact and Tape Deck. Pausing keeps the current artwork.
 - Unavailable cover images use a built-in placeholder. Artwork URLs are supplied by the media player integration.
 - Commands sent to a grouped player may affect its group, according to the integration's behavior.
 - Radio, podcasts, audiobooks, playlist editing, queue management, an equalizer and audio analysis are not included.

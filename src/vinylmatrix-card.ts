@@ -147,9 +147,7 @@ export class VinylMatrixCard extends LitElement {
   }
   // Idle players can retain the previous track's cover, metadata and timestamps.
   private get idleLabel() {
-    const theme=this.config?.theme;
-    return (theme === "vinyl" || theme === "sl1200") &&
-      ["idle","off","standby","on"].includes(this.player?.state ?? "");
+    return ["idle","off","standby","on"].includes(this.player?.state ?? "");
   }
   private slider(kind: Slider, vertical=false) {
     const isSeek=kind === "seek";
@@ -198,6 +196,9 @@ export class VinylMatrixCard extends LitElement {
     const actionLabel=action ? t[action.icon] : t.play;
     const capturedEntity=this.active;
     const artImage=artUrl ? html`<img src=${artUrl} alt="" referrerpolicy="no-referrer" @error=${()=>{this.failedArt=artUrl;}}/>` : nothing;
+    const artwork=idleLabel
+      ? html`<div class="idle-label"><img src=${labelLogo} alt="iSSU"/></div>`
+      : keyed(artUrl ?? "fallback",artUrl ? artImage : html`<div class="fallback" aria-hidden="true">♫</div>`);
     const footer=html`      <div class="meta"><h2 class="title" title=${title}>${title}</h2><p class="artist" title=${artist}>${artist}</p></div>
       <p class="player" title=${playerInfo}><span class="dot"></span>${playerInfo}</p>
       ${this.slider("seek")}
@@ -210,22 +211,18 @@ export class VinylMatrixCard extends LitElement {
         ${theme === "minimal" && showPlaylists ? this.playlistButton() : nothing}
       </div>
 `;
-    return html`<ha-card class="card ${theme} ${artworkBackground ? "artwork-background" : ""} ${dark ? "dark" : "light"} ${playing ? "playing" : ""}" style=${`--arm-progress:${progress(p,this.clock) ?? .35};--record-period:${theme === "classic" && this.rpm === 45 ? 12*33/45 : 12}s`} data-player=${this.active ?? ""} aria-label=${`VinylMatrix · ${playerName}`}>
+    return html`<ha-card class="card ${theme} ${idleLabel ? "idle" : ""} ${artworkBackground ? "artwork-background" : ""} ${dark ? "dark" : "light"} ${playing ? "playing" : ""}" style=${`--arm-progress:${progress(p,this.clock) ?? .35};--record-period:${theme === "classic" && this.rpm === 45 ? 12*33/45 : 12}s`} data-player=${this.active ?? ""} aria-label=${`VinylMatrix · ${playerName}`}>
       ${horizontal && artUrl ? html`<img class="backdrop" src=${artUrl} alt="" referrerpolicy="no-referrer"/>` : nothing}
       ${compact ? html`<div class="small-art" role="img" aria-label=${`${title} · ${state}`}>
         <div class="record"><div class="rotor"><div class="small-label"></div></div><span class="spindle"></span></div>
-        <div class="sleeve">${keyed(artUrl ?? "fallback",artUrl ? artImage : html`<div class="fallback" aria-hidden="true">♫</div>`)}</div>
+        <div class="sleeve">${artwork}</div>
       </div>` : html`<div class="stage">
         <div class="deck" role=${theme === "classic" ? "group" : "img"} aria-label=${`${title} · ${state}`}>
           ${theme === "cassette" ? cassetteMechanism() : html`
           ${theme === "classic" ? platterRim() : nothing}
           <div class="record">
             <div class=${idleLabel ? "rotor parked" : "rotor"}>
-              <div class="cover">
-                ${idleLabel
-                  ? html`<div class="idle-label"><img src=${labelLogo} alt="iSSU"/></div>`
-                  : keyed(artUrl ?? "fallback",artUrl ? artImage : html`<div class="fallback" aria-hidden="true">♫</div>`)}
-              </div>
+              <div class="cover">${artwork}</div>
             </div>
             <span class="spindle"></span>
           </div>
@@ -241,7 +238,7 @@ export class VinylMatrixCard extends LitElement {
           ` : nothing}
         </div>
       </div>`}
-      ${compact ? html`<div class="small-footer">${footer}</div>` : theme === "classic" ? html`<div class="classic-footer">${footer}</div>` : theme === "cassette" ? html`<div class="cassette-footer"><div class="album">${keyed(artUrl ?? "fallback",artUrl ? artImage : html`<div class="fallback" aria-hidden="true">♫</div>`)}</div>${footer}</div>` : footer}
+      ${compact ? html`<div class="small-footer">${footer}</div>` : theme === "classic" ? html`<div class="classic-footer">${footer}</div>` : theme === "cassette" ? html`<div class="cassette-footer"><div class="album">${artwork}</div>${footer}</div>` : footer}
       ${popupVolume && this.volumeOpen ? html`<div class="volume-popover"><button aria-label=${p?.attributes.is_volume_muted ? t.unmute : t.mute} ?disabled=${!supports(p,Feature.VOLUME_MUTE) || this.busy} @click=${()=>this.command("volume_mute",Feature.VOLUME_MUTE,{is_volume_muted:!p?.attributes.is_volume_muted},capturedEntity)}>${icon(p?.attributes.is_volume_muted ? "mute" : "volume")}</button><div style="flex:1">${this.slider("volume")}</div></div>` : nothing}
       ${showPlaylists ? html`<vinylmatrix-playlists .hass=${this.hass} .config=${this.config} .activeEntity=${this.active}
         @playlist-open-changed=${(e:CustomEvent<boolean>)=>{this.playlistOpen=e.detail;}}

@@ -32,6 +32,14 @@ export const styles = css`
     background:repeating-radial-gradient(circle,#846d4c0a 0 1px,transparent 1px 3px),radial-gradient(circle,#faf4e5,#e9deca); }
   .idle-label img { position:absolute; top:56%; left:22.5%; width:55%; height:auto;
     filter:grayscale(1) sepia(1) brightness(1.35); opacity:.77; mix-blend-mode:multiply; }
+  .idle .sleeve,.idle .album { box-shadow:1px 2px 6px #0003; }
+  .idle .album { position:relative; }
+  .sleeve .idle-label,.album .idle-label { display:grid; place-items:center;
+    background:repeating-linear-gradient(5deg,#916e4208 0 1px,transparent 1px 3px),radial-gradient(ellipse at 38% 36%,#faf4e5,#e9deca);
+    box-shadow:inset 0 0 0 1px #71552f26; }
+  .card .idle-label img { object-fit:contain; }
+  .sleeve .idle-label img,.cassette .album .idle-label img { position:static; width:71%; height:auto; }
+  .cassette .album .idle-label img { width:84%; }
   .fallback { width:100%; height:100%; display:grid; place-items:center; color:#f1efdfb3; font-size:clamp(24px,14cqi,80px); font-weight:200; }
   .spindle { position:absolute; z-index:3; left:50%; top:50%; width:9px; height:9px; border-radius:50%; transform:translate(-50%,-50%); background:linear-gradient(135deg,#eceee9,#808786); box-shadow:0 1px 2px #0007; }
   .tonearm { position:absolute; z-index:1; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }

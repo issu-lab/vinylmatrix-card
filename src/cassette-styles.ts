@@ -54,6 +54,7 @@ export const cassetteStyles = css`
   .cassette .album img { display:block; width:100%; height:100%; object-fit:cover; }
   .cassette .album .fallback { font-size:5cqi; }
   .cassette .meta { grid-column:2; grid-row:2; margin:0; }
+  .cassette.idle .title { white-space:normal; line-height:1.1; }
   .cassette .title { font-size:clamp(12px,2.45cqi,25px); line-height:1.3; }
   .cassette .artist { font-size:clamp(10px,1.7cqi,18px); margin:.5cqi 0 0; }
   .cassette .player { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }

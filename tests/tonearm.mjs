@@ -61,12 +61,12 @@ export async function checkTonearm(page) {
     await setTrack({media_position:80},state);
     const idle=['idle','off','standby','on'].includes(state);
     const labels=page.locator('vinylmatrix-card .idle-label img');
-    assert.equal(await labels.count(),idle ? 2 : 0,'only the two turntables show idle labels: '+state);
+    assert.equal(await labels.count(),idle ? 4 : 0,'all themes show idle labels: '+state);
     if (idle) {
-      assert.equal(await page.locator('.minimal .backdrop').count(),0);
+      assert.equal(await page.locator('.card .backdrop').count(),0);
       assert.equal(await page.locator('.parked').count(),2);
-      assert.equal(await page.locator('.minimal input[data-kind=seek]:disabled,.classic input[data-kind=seek]:disabled').count(),2);
-      assert.ok((await page.locator('.minimal .times,.classic .times').allTextContents()).every(t=>!/[0-9]/.test(t)));
+      assert.equal(await page.locator('.card input[data-kind=seek]:disabled').count(),4);
+      assert.ok((await page.locator('.card .times').allTextContents()).every(t=>!/[0-9]/.test(t)));
       assert.ok(await labels.evaluateAll(async images=>Promise.all(images.map(async img=>{
         await img.decode();
         return img.src.startsWith('data:image/png') && img.naturalWidth===512 &&
@@ -74,7 +74,7 @@ export async function checkTonearm(page) {
           img.closest('.card').querySelector('.artist').textContent.trim()==='';
       })).then(results=>results.every(Boolean))));
     } else if (state==='paused' || state==='buffering') {
-      assert.equal(await page.locator('vinylmatrix-card .cover > img').count(),2,'keep current artwork');
+      assert.equal(await page.locator('.cover > img,.album > img,.sleeve > img').count(),4,'keep current artwork');
     }
     const parked=await geometry();
     assert.ok(parked.every(g=>g.angle< -10),`arm must park during ${state}`);
