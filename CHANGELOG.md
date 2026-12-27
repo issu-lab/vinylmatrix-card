@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.2 — 2026-12-27
+
+- Vinyl and SL1200 now keep the ivory record label with the sepia iSSU logo when all configured players are offline, unavailable, unknown or missing. Compact and Tape Deck show the matching square cover.
+- The card shows “Player unavailable” and hides stale track details and progress. When playback resumes, the current cover returns automatically.
+
+No YAML changes are required.
+
 ## 1.2.1 — 2026-12-27
 
 - Compact exposes more of the record and uses brighter reflections and two label markings to make rotation easier to see. One revolution still takes 12 seconds.

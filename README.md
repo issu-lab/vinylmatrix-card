@@ -25,7 +25,7 @@ VinylMatrix brings album artwork and animated turntable or cassette mechanisms t
 
 ## Project Status
 
-**Version 1.2.1:** brings clearer record motion to Compact, sepia idle artwork to all four themes and immediate library closure when you request playback. Existing YAML configurations remain valid.
+**Version 1.2.2** keeps the ivory iSSU artwork visible in all four themes when no configured player is available. The card still indicates that the player is unavailable.
 
 | Field | Current state |
 |---|---|
@@ -34,7 +34,7 @@ VinylMatrix brings album artwork and animated turntable or cassette mechanisms t
 | **Recommended for everyday use** | ✅ For the documented features |
 | **Setup difficulty** | 🟡 Intermediate — custom repository |
 | **Documentation** | ✅ Installation, configuration and development |
-| **Current version** | `1.2.1` — stable ([release](https://github.com/issu-lab/vinylmatrix-card/releases/tag/v1.2.1)) |
+| **Current version** | `1.2.2` — stable ([release](https://github.com/issu-lab/vinylmatrix-card/releases/tag/v1.2.2)) |
 | **Validation** | Automated logic, packaging and [browser checks](docs/development.md) with simulated players. The maintainer reports playlist playback works; targeted player edge cases and Marketplace installation/migration on 2026.11 remain to be verified. |
 | **Distribution** | Custom repository: Marketplace on Home Assistant 2026.11+, HACS on earlier versions; not in the shared default catalog |
 
@@ -96,14 +96,14 @@ Selection itself sends no commands. Playback controls target the displayed entit
 
 Vinyl has subtly rounded 12 px corners. Vinyl and Compact use a blurred, artwork-colored gradient by default, with neutral light/dark overlays for readable controls. Disable **Background from album artwork** in the editor, or set `artwork_background: false`, to restore their original background. Missing or failed artwork also uses the original background. SL1200 and Tape Deck are unaffected.
 
-The eight previews below show version 1.2.1 with the Library button. Each 640 × 640 screenshot shows the actual card with sample artwork and simulated Music Assistant, preserving its original proportions.
+The eight previews below show version 1.2.2 with the Library button. Each 640 × 640 screenshot shows the actual card with sample artwork and simulated Music Assistant, preserving its original proportions.
 
 | Light | Dark |
 |---|---|
-| **Vinyl · default**<br>![Vinyl in light mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.1/assets/vinyl-light.png) | **Vinyl · default**<br>![Vinyl in dark mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.1/assets/vinyl-dark.png) |
-| **SL1200**<br>![SL1200 in light mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.1/assets/sl1200-light.png) | **SL1200**<br>![SL1200 in dark mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.1/assets/sl1200-dark.png) |
-| **Tape Deck**<br>![Tape Deck in light mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.1/assets/tape-deck-light.png) | **Tape Deck**<br>![Tape Deck in dark mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.1/assets/tape-deck-dark.png) |
-| **Compact**<br>![Compact in light mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.1/assets/compact-light.png) | **Compact**<br>![Compact in dark mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.1/assets/compact-dark.png) |
+| **Vinyl · default**<br>![Vinyl in light mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.2/assets/vinyl-light.png) | **Vinyl · default**<br>![Vinyl in dark mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.2/assets/vinyl-dark.png) |
+| **SL1200**<br>![SL1200 in light mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.2/assets/sl1200-light.png) | **SL1200**<br>![SL1200 in dark mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.2/assets/sl1200-dark.png) |
+| **Tape Deck**<br>![Tape Deck in light mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.2/assets/tape-deck-light.png) | **Tape Deck**<br>![Tape Deck in dark mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.2/assets/tape-deck-dark.png) |
+| **Compact**<br>![Compact in light mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.2/assets/compact-light.png) | **Compact**<br>![Compact in dark mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.2/assets/compact-dark.png) |
 
 **Vinyl** puts the record and artwork first. **Compact** is a compact horizontal sleeve-and-record layout. **SL1200** adds a turntable base, S arm and physical controls. **Tape Deck** exposes the tape mechanism, with champagne-gold iSSU reels and four rectangular keys.
 
@@ -111,7 +111,7 @@ The eight previews below show version 1.2.1 with the Library button. Each 640 ×
 
 ## Installation
 
-The Marketplace button below opens VinylMatrix Card in your Home Assistant instance. Install or update to **1.2.1**, then reload the browser to load the updated module.
+The Marketplace button below opens VinylMatrix Card in your Home Assistant instance. Install or update to **1.2.2**, then reload the browser to load the updated module.
 
 ### Marketplace — Home Assistant 2026.11 and later
 
@@ -186,7 +186,7 @@ Configurations saved with the retired `vinyl` or `ambient` style open Vinyl auto
 
 ### Music Assistant library
 
-![Music Assistant library tabs in dark mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.1/assets/library-tabs-dark.png)
+![Music Assistant library tabs in dark mode](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.2/assets/library-tabs-dark.png)
 
 Actual card with simulated music data, shown in Italian. The same panel follows each theme’s light/dark colors.
 
