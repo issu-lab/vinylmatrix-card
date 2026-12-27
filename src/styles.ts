@@ -26,6 +26,12 @@ export const styles = css`
   .cover { position:absolute; z-index:1; inset:12%; border-radius:50%; overflow:hidden;
     background:radial-gradient(circle at 25% 30%,#bcb5a4,transparent 60%),linear-gradient(145deg,#8d928b,#343d3a); box-shadow:0 0 0 1px #ffffff15; }
   .cover img { width:100%; height:100%; object-fit:cover; display:block; }
+  /* Keep the printed label upright even when playback stopped mid-revolution. */
+  .rotor.parked { animation-name:none; }
+  .idle-label { position:absolute; inset:0;
+    background:repeating-radial-gradient(circle,#846d4c0a 0 1px,transparent 1px 3px),radial-gradient(circle,#faf4e5,#e9deca); }
+  .idle-label img { position:absolute; top:56%; left:22.5%; width:55%; height:auto;
+    filter:grayscale(1) sepia(1) brightness(1.35); opacity:.77; mix-blend-mode:multiply; }
   .fallback { width:100%; height:100%; display:grid; place-items:center; color:#f1efdfb3; font-size:clamp(24px,14cqi,80px); font-weight:200; }
   .spindle { position:absolute; z-index:3; left:50%; top:50%; width:9px; height:9px; border-radius:50%; transform:translate(-50%,-50%); background:linear-gradient(135deg,#eceee9,#808786); box-shadow:0 1px 2px #0007; }
   .tonearm { position:absolute; z-index:1; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }

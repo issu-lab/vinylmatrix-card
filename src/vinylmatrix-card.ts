@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import { LitElement, html, nothing, type PropertyValues } from "lit";
 import { live } from "lit/directives/live.js";
 import { keyed } from "lit/directives/keyed.js";
@@ -16,6 +17,8 @@ import "./editor.ts";
 import "./playlists.ts";
 import type { VinylMatrixPlaylists } from "./playlists.ts";
 import { hasMusicAssistant } from "./music-assistant.ts";
+import labelLogo from "./issu-complete-light.png?inline";
+
 
 import { observeLegacyLayout } from "./legacy-layout.ts";
 
@@ -142,12 +145,18 @@ export class VinylMatrixCard extends LitElement {
     const title=t.library;
     return html`<button class=${`playlist-toggle ${this.config?.theme === "sl1200" ? "speed-key" : ""}`} aria-label=${title} title=${title} aria-expanded=${this.playlistOpen} @click=${()=>this.renderRoot.querySelector<VinylMatrixPlaylists>('vinylmatrix-playlists')?.toggle()}>${this.config?.theme === "sl1200" ? nothing : icon("playlists")}<span>${title}</span></button>`;
   }
+  // Idle players can retain the previous track's cover, metadata and timestamps.
+  private get idleLabel() {
+    const theme=this.config?.theme;
+    return (theme === "vinyl" || theme === "sl1200") &&
+      ["idle","off","standby","on"].includes(this.player?.state ?? "");
+  }
   private slider(kind: Slider, vertical=false) {
-    const t=labels(this.config,this.hass), p=this.player;
     const isSeek=kind === "seek";
+    const t=labels(this.config,this.hass), p=isSeek && this.idleLabel ? undefined : this.player;
     const max=isSeek ? duration(p) ?? 1 : 1;
     const actual=isSeek ? position(p,this.clock) ?? 0 : Math.max(0,Math.min(1,number(p?.attributes.volume_level) ?? 0));
-    const value=this.gesture?.kind === kind && !this.gesture.canceled ? this.gesture.value : actual;
+    const value=p && this.gesture?.kind === kind && !this.gesture.canceled ? this.gesture.value : actual;
     const enabled=isSeek ? canSeek(p) : supports(p,Feature.VOLUME_SET) && number(p?.attributes.volume_level) !== undefined;
     const label=isSeek ? t.progress : t.volume;
     const range=html`<input data-kind=${kind} type="range" min="0" max=${max} step=${isSeek ? "1" : "0.01"}
@@ -176,19 +185,21 @@ export class VinylMatrixCard extends LitElement {
     const popupVolume=theme !== "classic";
     const showPlaylists=this.config.show_playlists !== false && hasMusicAssistant(this.hass);
     const dark=this.config.color_mode === "dark" || (this.config.color_mode === "auto" && (this.hass.themes?.darkMode ?? false));
-    const requestedArt=this.art();
+    const idleLabel=this.idleLabel;
+    const requestedArt=idleLabel ? undefined : this.art();
     const artUrl=requestedArt && requestedArt !== this.failedArt ? requestedArt : undefined;
     const artworkBackground=(theme === "minimal" || compact) && this.config.artwork_background !== false && !!artUrl;
     const state=available(p) ? (p.state in t ? t[p.state as Label] : p.state) : t.unavailable;
-    const title=available(p) ? text(p.attributes.media_title) || t.idle : t.unavailable;
-    const artist=text(p?.attributes.media_artist) || text(p?.attributes.media_album_artist) || t.artist;
+    const title=idleLabel ? t.idle : available(p) ? text(p.attributes.media_title) || t.idle : t.unavailable;
+    const artist=idleLabel ? "\u00a0" : text(p?.attributes.media_artist) || text(p?.attributes.media_album_artist) || t.artist;
     const playerName=this.config.name || text(p?.attributes.friendly_name) || this.active;
+    const playerInfo=idleLabel && state === title ? playerName : `${playerName} · ${state}`;
     const action=playbackAction(p);
     const actionLabel=action ? t[action.icon] : t.play;
     const capturedEntity=this.active;
     const artImage=artUrl ? html`<img src=${artUrl} alt="" referrerpolicy="no-referrer" @error=${()=>{this.failedArt=artUrl;}}/>` : nothing;
     const footer=html`      <div class="meta"><h2 class="title" title=${title}>${title}</h2><p class="artist" title=${artist}>${artist}</p></div>
-      <p class="player" title=${`${playerName} · ${state}`}><span class="dot"></span>${playerName} · ${state}</p>
+      <p class="player" title=${playerInfo}><span class="dot"></span>${playerInfo}</p>
       ${this.slider("seek")}
       <div class=${`transport ${(theme === "cassette" || compact) && showPlaylists ? "has-playlists" : ""}`}>
         ${(theme === "cassette" || compact) && showPlaylists ? this.playlistButton() : nothing}
@@ -208,7 +219,16 @@ export class VinylMatrixCard extends LitElement {
         <div class="deck" role=${theme === "classic" ? "group" : "img"} aria-label=${`${title} · ${state}`}>
           ${theme === "cassette" ? cassetteMechanism() : html`
           ${theme === "classic" ? platterRim() : nothing}
-          <div class="record"><div class="rotor"><div class="cover">${keyed(artUrl ?? "fallback",artUrl ? artImage : html`<div class="fallback" aria-hidden="true">♫</div>`)}</div></div><span class="spindle"></span></div>
+          <div class="record">
+            <div class=${idleLabel ? "rotor parked" : "rotor"}>
+              <div class="cover">
+                ${idleLabel
+                  ? html`<div class="idle-label"><img src=${labelLogo} alt="iSSU"/></div>`
+                  : keyed(artUrl ?? "fallback",artUrl ? artImage : html`<div class="fallback" aria-hidden="true">♫</div>`)}
+              </div>
+            </div>
+            <span class="spindle"></span>
+          </div>
           ${theme === "classic" ? classicArm() : minimalArm()}
           `}
           ${theme === "classic" ? html`

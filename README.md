@@ -231,6 +231,7 @@ entity: media_player.living_room
 - Browser scenarios run in Chromium, with additional Vinyl layout checks in WebKit and shared tonearm/Tape Deck geometry, playback and motion checks in both engines. There is no exhaustive compatibility matrix covering physical devices and Home Assistant versions.
 - Available controls depend on the features reported by the selected player. Unsupported controls are disabled.
 - Live streams without a finite duration cannot seek. Missing duration or position is displayed as `—:—`.
+- Vinyl and SL1200 show an ivory label with a sepia iSSU logo when idle, off, on without playback or in standby. Pausing keeps the current artwork.
 - Unavailable cover images use a built-in placeholder. Artwork URLs are supplied by the media player integration.
 - Commands sent to a grouped player may affect its group, according to the integration's behavior.
 - Radio, podcasts, audiobooks, playlist editing, queue management, an equalizer and audio analysis are not included.
