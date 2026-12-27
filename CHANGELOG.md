@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.1 — 2026-12-27
+
+- Compact exposes more of the record and uses brighter reflections and two label markings to make rotation easier to see. One revolution still takes 12 seconds.
+- All four themes show ivory artwork with a sepia iSSU logo when idle. Pausing keeps the current cover.
+- The Music Assistant library closes immediately when you request playback of a playlist, track or album. If the request fails or times out, the library reopens with your results. Check the player before retrying.
+- SL1200 keeps Play and Pause visible when the button is highlighted in light and dark modes.
+
+Existing YAML configurations continue to work. No migration is required.
+
 ## 1.2.0 — 2026-12-10
 
 - Promote the consolidated beta features to stable: four library tabs, scoped search, artist/album/track navigation, canonical theme aliases, artwork backgrounds and legacy-WebView fallback.

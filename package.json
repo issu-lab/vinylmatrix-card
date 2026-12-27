@@ -1,6 +1,6 @@
 {
   "name": "vinylmatrix-card",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "An animated turntable and cassette music card for Home Assistant",
   "license": "MIT",

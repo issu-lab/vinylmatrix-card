@@ -63,7 +63,7 @@ test('README gallery uses eight equally sized theme previews without legacy coll
     const file=`assets/${theme}-${color}.png`,png=read(file);
     assert.equal(png.readUInt32BE(16),640,file);
     assert.equal(png.readUInt32BE(20),640,file);
-    assert.equal(readme.split(`](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v1.2.0/${file})`).length-1,1,file);
+    assert.equal(readme.split(`](https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v${JSON.parse(read('package.json')).version}/${file})`).length-1,1,file);
   }
   assert.ok(readme.includes('| Light | Dark |'));
   assert.equal(/!\[[^\]]*\]\((?:\.\/)?assets\//.test(readme),false,'README images must use direct URLs');
