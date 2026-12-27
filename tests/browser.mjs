@@ -145,10 +145,21 @@ try {
   await page.emulateMedia({reducedMotion:'no-preference'});
   assert.ok(Math.abs(parseFloat(await classic.locator('.rotor').evaluate(e=>getComputedStyle(e).animationDuration))-12*33/45)<.001);
   await page.emulateMedia({reducedMotion:'reduce'});
+  const checkHover = async label=>{
+    for (const mode of ['light','dark']) {
+      await page.locator('#color').selectOption(mode);
+      const button=classic.getByRole('button',{name:label,exact:true});
+      await button.hover();
+      const colors=await button.evaluate(el=>[getComputedStyle(el).backgroundColor,getComputedStyle(el.querySelector('path')).stroke]);
+      assert.deepEqual(colors, mode==='light' ? ['rgb(48, 51, 52)','rgb(250, 250, 250)'] : ['rgb(241, 240, 236)','rgb(36, 39, 40)'], 'SL1200 '+label+' hover contrast in '+mode);
+    }
+  };
+  await checkHover('Pause');
   const classicPlaying=await classic.locator('.arm-moving').evaluate(e=>getComputedStyle(e).transform);
   await classic.getByRole('button',{name:'Start / Stop · Pause',exact:true}).click();
   assert.equal(await page.evaluate(()=>window.preview.calls.at(-1).service),'media_pause');
   assert.notEqual(await classic.locator('.arm-moving').evaluate(e=>getComputedStyle(e).transform),classicPlaying);
+  await checkHover('Play');
   await classic.getByRole('button',{name:'Play',exact:true}).click();
   await classic.getByRole('slider',{name:'Volume',exact:true}).fill('0.65');
   assert.equal(await page.evaluate(()=>window.preview.calls.at(-1).data.volume_level),.65);

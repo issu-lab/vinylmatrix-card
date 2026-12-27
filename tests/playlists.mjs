@@ -22,7 +22,9 @@ export async function playlistBrowserChecks() {
   document.querySelector('#switch').click();await settle();assert(find('#playlist-player').value===entities[0],'destination stays pinned on active-player change');
   all('.playlist')[0].click();await until(()=>preview.calls.some(x=>x.domain==='music_assistant'));
   const play=preview.calls.find(x=>x.domain==='music_assistant');assert(play.data.entity_id===entities[0] && play.data.media_id===preview.library[0].uri && play.data.enqueue==='replace','exact playlist and pinned player sent');
-  await until(()=>!all('.playlist')[0].disabled);
+  await until(()=>!find('.panel') && !find('.status'));
+  assert(card.shadowRoot.activeElement===find('.toggle'),'playback returns focus to the library button');
+  await open();
   document.querySelector('#fail').click();all('.playlist')[0].click();await until(()=>!!find('[role=alert]'));assert(!all('.playlist')[0].disabled,'playback failure unlocks controls');
   find('.retry').click();await until(()=>!find('[role=alert]'));
   // An outstanding search must never overwrite another server's results.
@@ -35,9 +37,12 @@ export async function playlistBrowserChecks() {
   // Duplicate taps while the command is pending must send exactly once.
   let finishPlay,count=0;const original=card.hass;
   card.hass={...original,callService:()=>{count++;return new Promise(resolve=>{finishPlay=resolve})}};await settle();
-  all('.playlist')[0].click();all('.playlist')[0].click();assert(count===1,'double tap protected');finishPlay();await until(()=>!all('.playlist')[0].disabled);card.hass=original;await settle();
+  all('.playlist')[0].click();all('.playlist')[0].click();assert(count===1,'double tap protected');await until(()=>!find('.panel') && !!find('[role=status]'));
+  assert(find('.toggle').getAttribute('aria-expanded')==='false','collapse before the service resolves');
+  find('.toggle').click();await settle();assert(!find('.panel') && count===1,'pending request remains unique');
+  finishPlay();await until(()=>!find('[role=status]'));card.hass=original;await settle();
   // Loading failure and recovery, empty result, invalid preferred target.
-  preview.setMAHandler(async()=>{throw Error('Denied')});find('.toggle').click();find('.toggle').click();await until(()=>!!find('[role=alert]'));assert(!find('.retry').disabled,'connection failure is recoverable');
+  preview.setMAHandler(async()=>{throw Error('Denied')});find('.toggle').click();await until(()=>!!find('[role=alert]'));assert(!find('.retry').disabled,'connection failure is recoverable');
   preview.setMAHandler(async message=>message.type==='config/entity_registry/list'?registry:{response:{items:[]}});find('.retry').click();await until(()=>!!find('input') && !find('[role=alert]') && find('.status')?.textContent.includes('No results'));
   card.setConfig({entities,theme:'minimal_small',playlist_entity:'media_player.not_ma'});await settle();find('.toggle').click();await until(()=>!!find('[role=alert]'));assert(!all('.playlist').length,'invalid explicit destination never redirects');
   // Hidden option and absent integration leave the regular card alone.

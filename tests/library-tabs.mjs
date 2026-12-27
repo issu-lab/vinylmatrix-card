@@ -41,9 +41,16 @@ export async function libraryTabsChecks() {
   assert(p.wsCalls.at(-1).entity_id===entities[0] && p.wsCalls.at(-1).media_content_id===album.uri,'browse pins selected entity and exact URI');
   all('.playlist')[0].click();await until(()=>p.calls.length===plays+1);
   assert(p.calls.at(-1).data.media_type==='track' && p.calls.at(-1).data.media_id===track.uri,'track click plays exact track from artist path');
-  await until(()=>!find('.play-album').disabled);find('.play-album').click();await until(()=>p.calls.length===plays+2);
+  const reopenAlbum=async()=>{
+    await until(()=>!find('.panel') && !find('.status'));
+    toggle();await until(()=>all('.name')[0]?.textContent==='Queen');
+    search('Queen');await until(()=>!find('[aria-busy=true]'));
+    all('.playlist')[0].click();await until(()=>all('.name')[0]?.textContent==='Jazz');
+    all('.playlist')[0].click();await until(()=>!!find('.play-album') && !find('.play-album').disabled);
+  };
+  await reopenAlbum();find('.play-album').click();await until(()=>p.calls.length===plays+2);
   assert(p.calls.at(-1).data.media_type==='album' && p.calls.at(-1).data.media_id===album.uri,'play album targets album rather than artist');
-  await until(()=>!find('.back').disabled);find('.back').click();await until(()=>!find('.play-album') && all('.name')[0]?.textContent==='Jazz');
+  await reopenAlbum();find('.back').click();await until(()=>!find('.play-album') && all('.name')[0]?.textContent==='Jazz');
   find('.back').click();await until(()=>!find('.back') && all('.name')[0]?.textContent==='Queen');
   assert(find('input').value==='Queen','back restores root query');
   scope('all');await until(()=>all('.playlist').length===25);

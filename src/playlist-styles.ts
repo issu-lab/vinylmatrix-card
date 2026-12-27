@@ -2,7 +2,7 @@ import { css } from "lit";
 export const playlistStyles=css`
   :host { display:block; min-width:0; color:var(--ink); font:inherit; }
   * { box-sizing:border-box; }
-  :host(:not([open])) { display:none; }
+  :host(:not([open]):not([starting])) { display:none; }
   button,input,select { font:inherit; color:var(--ink); min-width:0; }
   button { cursor:pointer; border:1px solid var(--line); border-radius:8px; padding:8px 12px; background:transparent; min-height:36px; }
   button:hover:enabled { background:color-mix(in srgb,var(--ink),transparent 92%); }

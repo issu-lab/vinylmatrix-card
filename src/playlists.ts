@@ -9,7 +9,7 @@ const listIcon=()=>html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 
 export class VinylMatrixPlaylists extends LitElement {
   static styles=playlistStyles;
   static properties={hass:{attribute:false},config:{attribute:false},activeEntity:{attribute:false},
-    open:{type:Boolean,reflect:true},loading:{state:true},starting:{state:true},targets:{state:true},selected:{state:true},items:{state:true},draft:{state:true},more:{state:true},error:{state:true},notice:{state:true},failedImages:{state:true},tab:{state:true},scope:{state:true},path:{state:true},limited:{state:true}};
+    open:{type:Boolean,reflect:true},loading:{state:true},starting:{type:Boolean,reflect:true},targets:{state:true},selected:{state:true},items:{state:true},draft:{state:true},more:{state:true},error:{state:true},failedImages:{state:true},tab:{state:true},scope:{state:true},path:{state:true},limited:{state:true}};
   hass?: HomeAssistant;
   config?: Config;
   activeEntity?: string;
@@ -24,7 +24,6 @@ export class VinylMatrixPlaylists extends LitElement {
   private more=false;
   private offset=0;
   private error: Label | ""="";
-  private notice="";
   private generation=0;
   private failedImages=new Set<string>();
   private tab:LibraryType="playlists";
@@ -34,7 +33,7 @@ export class VinylMatrixPlaylists extends LitElement {
   private get target() { return this.targets.find(t=>t.entity === this.selected); }
   private get parent() { return this.path.at(-1); }
   private get needsQuery() { return this.scope === "all" && !this.search && !this.parent; }
-  private reset() { this.generation++;this.open=false;this.loading=false;this.starting=false;this.items=[];this.path=[];this.error="";this.notice="";this.more=false;this.limited=false; }
+  private reset() { this.generation++;this.open=false;this.loading=false;this.starting=false;this.items=[];this.path=[];this.error="";this.more=false;this.limited=false; }
   protected willUpdate(changes:PropertyValues) {
     const old=changes.get("hass") as HomeAssistant | undefined;
     if (changes.has("config")) {
@@ -48,6 +47,7 @@ export class VinylMatrixPlaylists extends LitElement {
   }
   disconnectedCallback() { super.disconnectedCallback();this.reset(); }
   async toggle() {
+    if (this.starting) return;
     if (this.open) { this.reset();return; }
     this.open=true;this.draft="";this.search="";this.failedImages=new Set();
     await this.discover();
@@ -71,7 +71,7 @@ export class VinylMatrixPlaylists extends LitElement {
     const target=this.target, hass=this.hass;
     if (!target || !hass || this.starting) return;
     const id=++this.generation,offset=append ? this.offset+LIBRARY_PAGE_SIZE : 0;
-    this.loading=true;this.error="";this.notice="";this.limited=false;
+    this.loading=true;this.error="";this.limited=false;
     if (!append) {this.items=[];this.more=false;this.offset=0;this.search=this.draft.trim();}
     try {
       if (this.needsQuery) return;
@@ -117,15 +117,25 @@ export class VinylMatrixPlaylists extends LitElement {
     const target=this.target,hass=this.hass;
     if (!target || !hass || this.loading || this.starting || !available(hass.states[target.entity]) ||
       !(this.items.some(row=>row.uri === item.uri) || (this.parent?.uri===item.uri && item.mediaType === "album"))) return;
-    const id=++this.generation;this.starting=true;this.error="";this.notice="";
+    const id=++this.generation;
+    this.starting=true;
+    this.error="";
+    this.open=false;
+    this.dispatchEvent(new CustomEvent("playlist-focus-toggle"));
     try {
       await playLibraryItem(hass,target,item,this.tab);
-      if (id === this.generation && this.open) this.notice=labels(this.config,hass).playlistStarted;
-    } catch { if(id === this.generation) this.error="playlistPlayError"; }
-    finally { if(id === this.generation) this.starting=false; }
+      if (id === this.generation) this.reset();
+    } catch {
+      // Keep the original destination and results for recovery. Never replay automatically.
+      if (id !== this.generation) return;
+      this.starting=false;
+      this.error="playlistPlayError";
+      this.open=true;
+    }
   }
   protected render() {
     const t=labels(this.config,this.hass), unavailable=!available(this.hass?.states[this.selected]);
+    if (this.starting) return html`<p class="status" role="status">${t.playlistStarting}</p>`;
     const title=t[this.tab];
     return html`${this.open ? html`<section class="panel" id="playlist-panel" role="region" aria-label=${t.library} @keydown=${(e:KeyboardEvent)=>{if(e.key === "Escape"){e.stopPropagation();this.reset();this.dispatchEvent(new CustomEvent('playlist-focus-toggle'));}}}>
         <h3>Music Assistant</h3>
@@ -144,7 +154,7 @@ export class VinylMatrixPlaylists extends LitElement {
         ${this.parent ? html`<div class="detail"><button class="back" ?disabled=${this.starting} @click=${this.back}>← ${t.back}</button><h4>${this.parent.name}</h4>
           ${this.parent.mediaType === "album" ? html`<button class="play-album" ?disabled=${this.loading || this.starting || unavailable} @click=${()=>this.start(this.parent!)}>▶ ${t.playAlbum}</button>` : nothing}</div>` : nothing}
         ${this.error ? html`<p class="status error" role="alert">${t[this.error]}</p><button class="retry" ?disabled=${this.loading || this.starting} @click=${()=>this.error === "playlistConnectError" || this.error === "playlistNoTarget" ? this.discover() : this.load()}>${t.retry}</button>` : nothing}
-        <div role="status" aria-live="polite">${this.loading ? html`<p class="status">${t.libraryLoading}</p>` : this.starting ? html`<p class="status">${t.playlistStarting}</p>` : this.notice ? html`<p class="status">${this.notice}</p>` : nothing}</div>
+        <div role="status" aria-live="polite">${this.loading ? html`<p class="status">${t.libraryLoading}</p>` : nothing}</div>
         ${!this.loading && !this.error && this.selected && !this.items.length ? html`<p class="status">${this.needsQuery ? t.searchPrompt : t.libraryEmpty}</p>` : nothing}
         <ul aria-label=${this.parent?.name ?? title}>${this.items.map(item=>{
           const image=artworkUrl(item.image,path=>this.hass?.hassUrl?.(path) ?? path), browsable=item.mediaType === "artist" || item.mediaType === "album";

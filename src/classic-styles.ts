@@ -77,6 +77,7 @@ export const classicStyles = css`
   .classic .transport button { width:max(28px,5cqi); height:max(28px,5cqi); padding:1.2cqi; }
   .classic .transport button svg { width:max(17px,3cqi); height:max(17px,3cqi); fill:currentColor; }
   .classic .transport .primary { width:max(38px,7.6cqi); height:max(38px,7.6cqi); border:1px solid var(--line); border-radius:50%; color:var(--ink); background:transparent; }
+  .classic .transport button.primary:hover:enabled { color:var(--button-ink); }
   .classic .transport .primary svg { fill:none; stroke-width:3; width:max(22px,3.8cqi); height:max(22px,3.8cqi); }
   .classic .error { margin:0 3.8cqi 3cqi; }
   @container(max-width:600px) {
