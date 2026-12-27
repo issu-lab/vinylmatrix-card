@@ -69,7 +69,7 @@ The card is standalone: it does not require other custom cards, external fonts o
 
 The playing player takes priority. If several players are playing, VinylMatrix keeps the one already displayed; on first load, the first playing entry in the configured list wins.
 
-When nobody is playing, the last available player remains visible so its artwork and resume control stay accessible. If that player becomes unavailable, the card falls back to the first available configured entry. If all are unavailable, it shows an unavailable state.
+When nobody is playing, the last available player remains visible so its artwork and resume control stay accessible. If that player becomes unavailable, the card falls back to the first available configured entry. If all players are unavailable or missing, all four themes show the ivory iSSU artwork and a “Player unavailable” message. The current cover returns when playback resumes.
 
 The record rotates only during `playing`. Vinyl, Compact and SL1200 at its default 33 setting share a relaxed 12-second revolution. In both Vinyl and SL1200, the arm gradually moves from the outer grooves toward the label as the track advances, stopping short of the artwork. It follows position updates after seeking and the selected player when playback changes devices. Radio streams or tracks without a usable duration/position keep a fixed playing position.
 

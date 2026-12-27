@@ -147,7 +147,8 @@ export class VinylMatrixCard extends LitElement {
   }
   // Idle players can retain the previous track's cover, metadata and timestamps.
   private get idleLabel() {
-    return ["idle","off","standby","on"].includes(this.player?.state ?? "");
+    const player=this.player;
+    return !available(player) || ["idle","off","standby","on"].includes(player.state);
   }
   private slider(kind: Slider, vertical=false) {
     const isSeek=kind === "seek";
@@ -188,7 +189,7 @@ export class VinylMatrixCard extends LitElement {
     const artUrl=requestedArt && requestedArt !== this.failedArt ? requestedArt : undefined;
     const artworkBackground=(theme === "minimal" || compact) && this.config.artwork_background !== false && !!artUrl;
     const state=available(p) ? (p.state in t ? t[p.state as Label] : p.state) : t.unavailable;
-    const title=idleLabel ? t.idle : available(p) ? text(p.attributes.media_title) || t.idle : t.unavailable;
+    const title=!available(p) ? t.unavailable : idleLabel ? t.idle : text(p.attributes.media_title) || t.idle;
     const artist=idleLabel ? "\u00a0" : text(p?.attributes.media_artist) || text(p?.attributes.media_album_artist) || t.artist;
     const playerName=this.config.name || text(p?.attributes.friendly_name) || this.active;
     const playerInfo=idleLabel && state === title ? playerName : `${playerName} · ${state}`;

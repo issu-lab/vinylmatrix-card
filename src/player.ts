@@ -35,7 +35,7 @@ export function normalizeConfig(config: Config): NormalizedConfig {
 }
 
 export function available(player?: Player): player is Player {
-  return !!player && !["unavailable", "unknown"].includes(player.state);
+  return !!player && !["unavailable", "unknown", "offline"].includes(player.state);
 }
 export function controllable(player?: Player): player is Player {
   return available(player) && !["off", "standby"].includes(player.state);

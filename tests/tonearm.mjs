@@ -57,9 +57,14 @@ export async function checkTonearm(page) {
   assert.ok(sought.every((g,i)=>g.angle>outer[i].angle),'confirmed seek moves both arms');
   await setTrack({media_content_id:'new-track',media_position:0});
   assert.ok((await geometry()).every((g,i)=>g.angle<outer[i].angle),'new track returns to outer grooves');
-  for(const state of ['paused','idle','buffering','off','standby','on','unavailable']) {
+  for(const state of ['paused','idle','buffering','off','standby','on','unavailable','unknown','offline']) {
     await setTrack({media_position:80},state);
-    const idle=['idle','off','standby','on'].includes(state);
+    const offline=['unavailable','unknown','offline'].includes(state);
+    const idle=offline || ['idle','off','standby','on'].includes(state);
+    if (offline) {
+      assert.deepEqual(await page.locator('.card .title').allTextContents(),Array(4).fill('Player unavailable'));
+      assert.equal(await page.locator('.card .transport .primary:disabled').count(),4);
+    }
     const labels=page.locator('vinylmatrix-card .idle-label img');
     assert.equal(await labels.count(),idle ? 4 : 0,'all themes show idle labels: '+state);
     if (idle) {
@@ -79,6 +84,13 @@ export async function checkTonearm(page) {
     const parked=await geometry();
     assert.ok(parked.every(g=>g.angle< -10),`arm must park during ${state}`);
   }
+  const saved=await page.evaluate(()=>window.preview.states);
+  await page.evaluate(()=>window.preview.setStates({}));
+  assert.equal(await page.locator('.idle-label img').count(),4,'missing entities keep the label');
+  await page.evaluate(states=>window.preview.setStates(states),saved);
+  await setTrack({entity_picture:'/dev/cover.svg'});
+  assert.equal(await page.locator('.idle-label').count(),0,'reconnection restores artwork');
+  assert.equal(await page.locator('.cover > img,.album > img,.sleeve > img').count(),4);
   for(const missing of ['media_duration','media_position']) {
     await setTrack({[missing]:null});
     const first=await geometry();

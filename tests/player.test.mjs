@@ -36,7 +36,7 @@ test('playback commands respect exact supported features and unavailable/off sta
   assert.equal(playbackAction(player('playing',{supported_features:Feature.STOP})).service,'media_stop');
   assert.equal(playbackAction(player('paused',{supported_features:Feature.PLAY})).service,'media_play');
   assert.equal(playbackAction(player('playing',{supported_features:Feature.PLAY})),undefined);
-  for(const state of ['off','unavailable','unknown','standby']) assert.equal(supports(player(state,{supported_features:65535}),Feature.PLAY),false);
+  for(const state of ['off','unavailable','unknown','offline','standby']) assert.equal(supports(player(state,{supported_features:65535}),Feature.PLAY),false);
   assert.equal(supports(player('playing',{supported_features:'65535'}),Feature.PLAY),false);
 });
 test('progress extrapolates only while playing, clamps bounds, ignores bad timestamps',()=>{

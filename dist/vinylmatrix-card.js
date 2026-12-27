@@ -249,7 +249,7 @@ let L = class extends HTMLElement {
 L.elementStyles = [], L.shadowRootOptions = { mode: "open" }, L[I("elementProperties")] = /* @__PURE__ */ new Map(), L[I("finalized")] = /* @__PURE__ */ new Map(), ne?.({ ReactiveElement: L }), (st.reactiveElementVersions ??= []).push("2.1.2");
 const xt = globalThis, Ct = (a) => a, et = xt.trustedTypes, Tt = et ? et.createPolicy("lit-html", { createHTML: (a) => a }) : void 0, Yt = "$lit$", E = `lit$${Math.random().toFixed(9).slice(2)}$`, It = "?" + E, le = `<${It}>`, P = document, G = () => P.createComment(""), j = (a) => a === null || typeof a != "object" && typeof a != "function", wt = Array.isArray, ce = (a) => wt(a) || typeof a?.[Symbol.iterator] == "function", ct = `[ 	
 \f\r]`, Y = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Pt = /-->/g, zt = />/g, M = RegExp(`>|${ct}(?:([^\\s"'>=/]+)(${ct}*=${ct}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), Dt = /'/g, Lt = /"/g, Qt = /^(?:script|style|textarea|title)$/i, Nt = (a) => (t, ...e) => ({ _$litType$: a, strings: t, values: e }), n = Nt(1), y = Nt(2), w = /* @__PURE__ */ Symbol.for("lit-noChange"), d = /* @__PURE__ */ Symbol.for("lit-nothing"), Rt = /* @__PURE__ */ new WeakMap(), S = P.createTreeWalker(P, 129);
+\f\r"'\`<>=]|("|')|))|$)`, "g"), Dt = /'/g, Lt = /"/g, Qt = /^(?:script|style|textarea|title)$/i, Nt = (a) => (t, ...e) => ({ _$litType$: a, strings: t, values: e }), n = Nt(1), y = Nt(2), A = /* @__PURE__ */ Symbol.for("lit-noChange"), d = /* @__PURE__ */ Symbol.for("lit-nothing"), Rt = /* @__PURE__ */ new WeakMap(), S = P.createTreeWalker(P, 129);
 function Gt(a, t) {
   if (!wt(a) || !a.hasOwnProperty("raw")) throw Error("invalid template strings array");
   return Tt !== void 0 ? Tt.createHTML(t) : t;
@@ -304,7 +304,7 @@ class H {
   }
 }
 function B(a, t, e = a, i) {
-  if (t === w) return t;
+  if (t === A) return t;
   let s = i !== void 0 ? e._$Co?.[i] : e._$Cl;
   const r = j(t) ? void 0 : t._$litDirective$;
   return s?.constructor !== r && (s?._$AO?.(!1), r === void 0 ? s = void 0 : (s = new r(a), s._$AT(a, e, i)), i !== void 0 ? (e._$Co ??= [])[i] = s : e._$Cl = s), s !== void 0 && (t = B(a, s._$AS(a, t.values), s, i)), t;
@@ -356,7 +356,7 @@ class W {
     return this._$AB;
   }
   _$AI(t, e = this) {
-    t = B(this, t, e), j(t) ? t === d || t == null || t === "" ? (this._$AH !== d && this._$AR(), this._$AH = d) : t !== this._$AH && t !== w && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : ce(t) ? this.k(t) : this._(t);
+    t = B(this, t, e), j(t) ? t === d || t == null || t === "" ? (this._$AH !== d && this._$AR(), this._$AH = d) : t !== this._$AH && t !== A && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : ce(t) ? this.k(t) : this._(t);
   }
   O(t) {
     return this._$AA.parentNode.insertBefore(t, this._$AB);
@@ -409,11 +409,11 @@ class rt {
   _$AI(t, e = this, i, s) {
     const r = this.strings;
     let o = !1;
-    if (r === void 0) t = B(this, t, e, 0), o = !j(t) || t !== this._$AH && t !== w, o && (this._$AH = t);
+    if (r === void 0) t = B(this, t, e, 0), o = !j(t) || t !== this._$AH && t !== A, o && (this._$AH = t);
     else {
       const c = t;
       let l, m;
-      for (t = r[0], l = 0; l < r.length - 1; l++) m = B(this, c[i + l], e, l), m === w && (m = this._$AH[l]), o ||= !j(m) || m !== this._$AH[l], m === d ? t = d : t !== d && (t += (m ?? "") + r[l + 1]), this._$AH[l] = m;
+      for (t = r[0], l = 0; l < r.length - 1; l++) m = B(this, c[i + l], e, l), m === A && (m = this._$AH[l]), o ||= !j(m) || m !== this._$AH[l], m === d ? t = d : t !== d && (t += (m ?? "") + r[l + 1]), this._$AH[l] = m;
     }
     o && !s && this.j(t);
   }
@@ -442,7 +442,7 @@ class me extends rt {
     super(t, e, i, s, r), this.type = 5;
   }
   _$AI(t, e = this) {
-    if ((t = B(this, t, e, 0) ?? d) === w) return;
+    if ((t = B(this, t, e, 0) ?? d) === A) return;
     const i = this._$AH, s = t === d && i !== d || t.capture !== i.capture || t.once !== i.once || t.passive !== i.passive, r = t !== d && (i === d || s);
     s && this.element.removeEventListener(this.name, this, i), r && this.element.addEventListener(this.name, this, t), this._$AH = t;
   }
@@ -492,7 +492,7 @@ let T = class extends L {
     super.disconnectedCallback(), this._$Do?.setConnected(!1);
   }
   render() {
-    return w;
+    return A;
   }
 };
 T._$litElement$ = !0, T.finalized = !0, At.litElementHydrateSupport?.({ LitElement: T });
@@ -526,13 +526,13 @@ const tt = jt(class extends Ht {
     return a;
   }
   update(a, [t]) {
-    if (t === w || t === d) return t;
+    if (t === A || t === d) return t;
     const e = a.element, i = a.name;
     if (a.type === D.PROPERTY) {
-      if (t === e[i]) return w;
+      if (t === e[i]) return A;
     } else if (a.type === D.BOOLEAN_ATTRIBUTE) {
-      if (!!t === e.hasAttribute(i)) return w;
-    } else if (a.type === D.ATTRIBUTE && e.getAttribute(i) === t + "") return w;
+      if (!!t === e.hasAttribute(i)) return A;
+    } else if (a.type === D.ATTRIBUTE && e.getAttribute(i) === t + "") return A;
     return Xt(a), t;
   }
 });
@@ -581,15 +581,15 @@ function ke(a) {
   if (a.library_type !== void 0 && a.library_type !== "playlists" && a.library_type !== "albums" && a.library_type !== "artists" && a.library_type !== "tracks") throw new Error("VinylMatrix: library_type must be playlists, albums, artists or tracks.");
   return { ...a, library_type: a.library_type ?? "playlists", entities: [...new Set(t)], theme: e, color_mode: a.color_mode ?? "auto", language: a.language ?? "auto" };
 }
-function A(a) {
-  return !!a && !["unavailable", "unknown"].includes(a.state);
+function w(a) {
+  return !!a && !["unavailable", "unknown", "offline"].includes(a.state);
 }
 function Vt(a) {
-  return A(a) && !["off", "standby"].includes(a.state);
+  return w(a) && !["off", "standby"].includes(a.state);
 }
 function Ee(a, t, e) {
   const i = a.filter((s) => t[s]?.state === "playing");
-  return e && i.includes(e) ? e : i.length ? i[0] : e && a.includes(e) && A(t[e]) ? e : a.find((s) => A(t[s])) ?? a[0];
+  return e && i.includes(e) ? e : i.length ? i[0] : e && a.includes(e) && w(t[e]) ? e : a.find((s) => w(t[s])) ?? a[0];
 }
 function x(a, t) {
   const e = a?.attributes.supported_features;
@@ -1403,7 +1403,7 @@ function Oe(a, t, e) {
   });
 }
 function Ye(a, t, e, i) {
-  return i ? a.some((s) => s.entity === i) ? i : "" : a.find((s) => s.entity === e && A(t.states[s.entity]))?.entity ?? a.find((s) => A(t.states[s.entity]))?.entity ?? a[0]?.entity ?? "";
+  return i ? a.some((s) => s.entity === i) ? i : "" : a.find((s) => s.entity === e && w(t.states[s.entity]))?.entity ?? a.find((s) => w(t.states[s.entity]))?.entity ?? a[0]?.entity ?? "";
 }
 function Ft(a, t = "playlists") {
   const e = a?.response;
@@ -1435,7 +1435,7 @@ async function Ie(a, t, e, i = 0, s = "playlists") {
   return Ft(r, s);
 }
 async function Qe(a, t, e, i = "playlists") {
-  if (!A(a.states[t.entity])) throw Error("Music Assistant player unavailable");
+  if (!w(a.states[t.entity])) throw Error("Music Assistant player unavailable");
   return V(a.callService("music_assistant", "play_media", {
     entity_id: t.entity,
     media_id: e.uri,
@@ -1613,7 +1613,7 @@ const He = z`
   }
   async start(t) {
     const e = this.target, i = this.hass;
-    if (!e || !i || this.loading || this.starting || !A(i.states[e.entity]) || !(this.items.some((r) => r.uri === t.uri) || this.parent?.uri === t.uri && t.mediaType === "album")) return;
+    if (!e || !i || this.loading || this.starting || !w(i.states[e.entity]) || !(this.items.some((r) => r.uri === t.uri) || this.parent?.uri === t.uri && t.mediaType === "album")) return;
     const s = ++this.generation;
     this.starting = !0, this.error = "", this.open = !1, this.dispatchEvent(new CustomEvent("playlist-focus-toggle"));
     try {
@@ -1624,7 +1624,7 @@ const He = z`
     }
   }
   render() {
-    const t = C(this.config, this.hass), e = !A(this.hass?.states[this.selected]);
+    const t = C(this.config, this.hass), e = !w(this.hass?.states[this.selected]);
     if (this.starting) return n`<p class="status" role="status">${t.playlistStarting}</p>`;
     const i = t[this.tab];
     return n`${this.open ? n`<section class="panel" id="playlist-panel" role="region" aria-label=${t.library} @keydown=${(s) => {
@@ -1814,7 +1814,8 @@ const N = class N extends T {
   }
   // Idle players can retain the previous track's cover, metadata and timestamps.
   get idleLabel() {
-    return ["idle", "off", "standby", "on"].includes(this.player?.state ?? "");
+    const t = this.player;
+    return !w(t) || ["idle", "off", "standby", "on"].includes(t.state);
   }
   slider(t, e = !1) {
     const i = t === "seek", s = C(this.config, this.hass), r = i && this.idleLabel ? void 0 : this.player, o = i ? _(r) ?? 1 : 1, c = i ? R(r, this.clock) ?? 0 : Math.max(0, Math.min(1, Q(r?.attributes.volume_level) ?? 0)), l = r && this.gesture?.kind === t && !this.gesture.canceled ? this.gesture.value : c, m = i ? _t(r) : x(r, g.VOLUME_SET) && Q(r?.attributes.volume_level) !== void 0, u = i ? s.progress : s.volume, p = n`<input data-kind=${t} type="range" min="0" max=${o} step=${i ? "1" : "0.01"}
@@ -1844,7 +1845,7 @@ const N = class N extends T {
   render() {
     const t = C(this.config, this.hass);
     if (!this.config || !this.hass) return n`<div class="empty">${t.loading}</div>`;
-    const e = this.player, i = e?.state === "playing", s = Ae(this.config.theme), r = s === "minimal_small", o = s === "minimal" || r, c = s !== "classic", l = this.config.show_playlists !== !1 && Ue(this.hass), m = this.config.color_mode === "dark" || this.config.color_mode === "auto" && (this.hass.themes?.darkMode ?? !1), u = this.idleLabel, p = u ? void 0 : this.art(), h = p && p !== this.failedArt ? p : void 0, b = (s === "minimal" || r) && this.config.artwork_background !== !1 && !!h, k = A(e) ? e.state in t ? t[e.state] : e.state : t.unavailable, U = u ? t.idle : A(e) ? f(e.attributes.media_title) || t.idle : t.unavailable, kt = u ? " " : f(e?.attributes.media_artist) || f(e?.attributes.media_album_artist) || t.artist, nt = this.config.name || f(e?.attributes.friendly_name) || this.active, Et = u && k === U ? nt : `${nt} · ${k}`, v = Me(e), F = v ? t[v.icon] : t.play, O = this.active, Jt = h ? n`<img src=${h} alt="" referrerpolicy="no-referrer" @error=${() => {
+    const e = this.player, i = e?.state === "playing", s = Ae(this.config.theme), r = s === "minimal_small", o = s === "minimal" || r, c = s !== "classic", l = this.config.show_playlists !== !1 && Ue(this.hass), m = this.config.color_mode === "dark" || this.config.color_mode === "auto" && (this.hass.themes?.darkMode ?? !1), u = this.idleLabel, p = u ? void 0 : this.art(), h = p && p !== this.failedArt ? p : void 0, b = (s === "minimal" || r) && this.config.artwork_background !== !1 && !!h, k = w(e) ? e.state in t ? t[e.state] : e.state : t.unavailable, U = w(e) ? u ? t.idle : f(e.attributes.media_title) || t.idle : t.unavailable, kt = u ? " " : f(e?.attributes.media_artist) || f(e?.attributes.media_album_artist) || t.artist, nt = this.config.name || f(e?.attributes.friendly_name) || this.active, Et = u && k === U ? nt : `${nt} · ${k}`, v = Me(e), F = v ? t[v.icon] : t.play, O = this.active, Jt = h ? n`<img src=${h} alt="" referrerpolicy="no-referrer" @error=${() => {
       this.failedArt = h;
     }}/>` : d, lt = u ? n`<div class="idle-label"><img src=${We} alt="iSSU"/></div>` : we(h ?? "fallback", h ? Jt : n`<div class="fallback" aria-hidden="true">♫</div>`), J = n`      <div class="meta"><h2 class="title" title=${U}>${U}</h2><p class="artist" title=${kt}>${kt}</p></div>
       <p class="player" title=${Et}><span class="dot"></span>${Et}</p>
