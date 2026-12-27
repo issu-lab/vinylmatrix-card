@@ -11,6 +11,10 @@
 [![Marketplace](https://img.shields.io/badge/Marketplace-custom_repository-F800FF?style=flat-square)](#installation)
 [![License](https://img.shields.io/badge/license-MIT-F800FF?style=flat-square)](LICENSE)
 
+| In action | Explore the themes |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/main/assets/vinyl-in-action.gif" alt="Vinyl pauses, resumes and changes tracks with the tonearm and artwork in motion" width="320"> | <img src="https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/main/assets/vinylmatrix-themes.gif" alt="Vinyl, SL1200, Tape Deck and Compact during playback" width="320"> |
+
 **A turntable and cassette music card for Home Assistant.**
 
 VinylMatrix brings album artwork and animated turntable or cassette mechanisms to your dashboard. Configure your media players once; the card follows the one that is playing.
@@ -206,7 +210,7 @@ library_type: albums
 playlist_entity: media_player.music_assistant_living_room
 ```
 
-Opening an artist shows its albums; opening an album shows its tracks. Neither action starts playback. Selecting a playlist, a track or **Play album** requests immediate playback and **replaces the chosen player's queue**. The destination remains pinned while browsing, even if another player starts playing. The panel states the queue behavior before selection. To hide the feature, set `show_playlists: false` or disable it in the editor. Without Music Assistant, the button stays hidden and ordinary media-player controls continue to work.
+Opening an artist shows its albums; opening an album shows its tracks. Neither action starts playback. Selecting a playlist, a track or **Play album** requests immediate playback and **replaces the chosen player's queue**. The library closes as soon as you request playback. If the request fails or times out, it reopens with your results and an error message. Check the player before trying again. The destination remains pinned while browsing, even if another player starts playing. The panel states the queue behavior before selection. To hide the feature, set `show_playlists: false` or disable it in the editor. Without Music Assistant, the button stays hidden and ordinary media-player controls continue to work.
 
 The integration must provide [`music_assistant.get_library`](https://www.home-assistant.io/actions/music_assistant.get_library/) and [`music_assistant.play_media`](https://www.home-assistant.io/actions/music_assistant.play_media/), and your Home Assistant user must be allowed to read the entity registry and call these actions. **My library** lists saved items with paginated search. **All services** uses `music_assistant.search`, requires a query and returns up to 25 results for the selected tab; refine the query for more results. This action has no offset pagination. If the integration does not expose global search, the panel reports it explicitly. Artist/album details use Home Assistant’s `media_player/browse_media` WebSocket API for the selected destination. Loading, empty libraries, unavailable players and service errors are shown in the panel; requests time out without automatic playback retries.
 
@@ -221,7 +225,7 @@ entity: media_player.living_room
 
 ## Known Limitations
 
-- This beta includes a tested layout fallback for WebViews without CSS container units. It reserves space for the Vinyl platter and scales all themes from the card width. The reported Galaxy S8 overlap was reproduced by rejecting container-unit declarations; validation on that phone is still pending.
+- VinylMatrix includes a tested layout fallback for WebViews without CSS container units. It reserves space for the Vinyl platter and scales all themes from the card width. The reported Galaxy S8 overlap was reproduced by rejecting container-unit declarations; validation on that phone is still pending.
 
 - The stable designation is based on regular Home Assistant use and automated regression tests. Compatibility with every media player integration or Home Assistant version is not guaranteed.
 - Browser scenarios run in Chromium, with additional Vinyl layout checks in WebKit and shared tonearm/Tape Deck geometry, playback and motion checks in both engines. There is no exhaustive compatibility matrix covering physical devices and Home Assistant versions.
@@ -229,7 +233,7 @@ entity: media_player.living_room
 - Live streams without a finite duration cannot seek. Missing duration or position is displayed as `—:—`.
 - Unavailable cover images use a built-in placeholder. Artwork URLs are supplied by the media player integration.
 - Commands sent to a grouped player may affect its group, according to the integration's behavior.
-- Radio, podcasts, audiobooks, playlist editing, queue management, an equalizer and audio analysis are not included in this local beta.
+- Radio, podcasts, audiobooks, playlist editing, queue management, an equalizer and audio analysis are not included.
 - Playlist playback is covered by simulated browser checks; end-to-end playback in a live Home Assistant dashboard remains pending. Live read-only checks confirmed the installed integration returns playlist names, URIs and artwork.
 
 ---

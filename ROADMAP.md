@@ -1,5 +1,9 @@
 # VinylMatrix Card roadmap
 
+## Future multiroom controls
+
+- Let users group compatible speakers from the library, remove individual speakers and adjust group or individual volume. Verify grouping support and playback continuity with Music Assistant and real devices before release.
+
 ## Release 1.2.0 live follow-up
 
 - Test canonical theme names when saving existing cards from the GUI; confirm old YAML layouts stay unchanged. Check Vinyl and Compact artwork backgrounds in light/dark mode, disable/enable the option and try bright, dark and missing covers on the Galaxy S8.

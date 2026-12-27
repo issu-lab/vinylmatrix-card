@@ -75,3 +75,15 @@ test('library panel preview uses a release-pinned raw image URL',()=>{
  assert.equal(png.readUInt32BE(16),520);assert.ok(png.readUInt32BE(20)>500);
  assert.ok(readme.includes('https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/v'+JSON.parse(read('package.json')).version+'/assets/library-tabs-dark.png'));
 });
+
+test('both animated demos appear together before the project status',()=>{
+  const intro=readme.split('## Project Status')[0];
+  for(const name of ['vinyl-in-action','vinylmatrix-themes']) {
+    const gif=read('assets/'+name+'.gif');
+    assert.equal(gif.toString('ascii',0,6),'GIF89a');
+    assert.equal(gif.readUInt16LE(6),480);
+    assert.equal(gif.readUInt16LE(8),644);
+    assert.ok(gif.includes('NETSCAPE2.0'));
+    assert.ok(intro.includes('https://raw.githubusercontent.com/issu-lab/vinylmatrix-card/main/assets/'+name+'.gif'));
+  }
+});
